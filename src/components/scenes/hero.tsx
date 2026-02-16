@@ -1,0 +1,298 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Bebas_Neue, Space_Grotesk } from "next/font/google";
+
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"] });
+const bebas = Bebas_Neue({ weight: "400" });
+
+const COLORS = {
+    coffee: "#4B3621",
+    clay: "#8C6A5D",
+    sand: "#F9F7F2",
+};
+
+const ARCHETYPES = [
+    { id: "clarity", label: "CLARITY", code: "CLR", number: "07", footerText: "MORNING PAGES", backColor: COLORS.clay },
+    { id: "peace", label: "PEACE", code: "PCE", number: "10", footerText: "MEDITATION", backColor: COLORS.coffee },
+    { id: "flow", label: "FLOW", code: "FLW", number: "90", footerText: "ULTRADIAN RHYTHM", backColor: COLORS.coffee },
+    { id: "growth", label: "GROWTH", code: "GRW", number: "01", footerText: "COMPOUNDING", backColor: COLORS.clay },
+];
+
+ const Hero = () => {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const animationStageRef = useRef<HTMLDivElement>(null);
+    const centerCardRef = useRef<HTMLDivElement>(null);
+    const spreadCardsRef = useRef<HTMLDivElement[]>([]);
+    const logoRef = useRef<HTMLHeadingElement>(null);
+    const taglineRef = useRef<HTMLParagraphElement>(null);
+
+    const circleRadius = "-180px";
+
+    useEffect(() => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                defaults: { ease: "power3.inOut" }
+            });
+
+            const circleCards = gsap.utils.toArray(".circle-card") as HTMLDivElement[];
+            const mainCard = centerCardRef.current;
+            const spreadCards = spreadCardsRef.current;
+            const animationStage = animationStageRef.current;
+            const logo = logoRef.current;
+            const tagline = taglineRef.current;
+
+            gsap.set(circleCards, { scale: 0, opacity: 0 });
+            gsap.set(spreadCards, { scale: 0, opacity: 0, x: 0 });
+            gsap.set(logo, {
+                scale: 0.08,
+                opacity: 0,
+                filter: "blur(10px)",
+                y: 100,
+                transformOrigin: "center bottom"
+            });
+            gsap.set(tagline, { y: 20, opacity: 0 });
+
+            const sequenceIndices = [1, 2, 3, 4, 5, 6, 7, 0];
+            const animationTargets = sequenceIndices.map(i => i === 0 ? mainCard : circleCards[i]);
+
+            tl.to(animationTargets, {
+                scale: 1,
+                opacity: 1,
+                stagger: 0.1,
+                duration: 0.5,
+                ease: "back.out(1.2)"
+            });
+
+            tl.to(logo, {
+                opacity: 1,
+                filter: "blur(0px)",
+                y: 0,
+                duration: 1.0,
+                ease: "power2.out"
+            }, "<");
+
+            tl.to({}, { duration: 0.2 });
+
+            const subCards = circleCards.slice(1);
+
+            tl.to(subCards, {
+                scale: 0,
+                opacity: 0,
+                stagger: { amount: 0.2, from: "end" },
+                duration: 0.4
+            });
+
+            tl.to(mainCard, {
+                y: 0, x: 0,
+                scale: 1.6,
+                duration: 1.2,
+                ease: "expo.inOut"
+            }, "<");
+
+            tl.to(animationStage, {
+                top: "35%",
+                duration: 1.2,
+                ease: "power3.inOut"
+            }, "<");
+
+            tl.to(".main-card-inner", {
+                rotateY: 180,
+                duration: 0.8,
+                ease: "power2.inOut"
+            }, "<+=0.2");
+
+            tl.to(spreadCards, {
+                scale: 1.6,
+                opacity: 1,
+                x: (i) => {
+                    const screenW = window.innerWidth;
+                    const gap = screenW * 0.20;
+                    if (i === 1) return -gap;
+                    if (i === 0) return -gap * 2;
+                    if (i === 2) return gap;
+                    if (i === 3) return gap * 2;
+                    return 0;
+                },
+                stagger: 0.05,
+                duration: 1.2,
+                ease: "power4.out"
+            }, "-=0.2");
+
+            const spreadInner = spreadCards.map(el => el.querySelector(".spread-card-inner"));
+            tl.to(spreadInner, {
+                rotateY: 180,
+                stagger: 0.05,
+                duration: 1.0,
+                ease: "power2.out"
+            }, "<");
+
+            tl.to(logo, {
+                scale: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "expo.inOut"
+            }, "<");
+
+            tl.to(tagline, {
+                y: 0,
+                opacity: 1,
+                duration: 0.8,
+                ease: "power2.out"
+            }, "-=0.2");
+
+        }, containerRef);
+
+        return () => ctx.revert();
+    }, []);
+
+    return (
+        <section ref={containerRef} className="relative min-h-screen overflow-hidden flex flex-col items-center justify-end pb-8">
+
+
+            <div
+                ref={animationStageRef}
+                className="absolute top-[45%] left-1/2 -translate-x-1/2 -translate-y-[45%] w-full flex items-center justify-center pointer-events-none perspective-distant"
+            >
+                <div className="relative w-[800px] h-[800px] flex items-center justify-center">
+
+                    <div
+                        ref={centerCardRef}
+                        className="circle-card main-card absolute z-40 w-20 h-28 perspective-1000 origin-center opacity-0"
+                        style={{ transform: `rotate(0deg) translateY(${circleRadius})` }}
+                    >
+                        <div className="main-card-inner w-full h-full relative transform-style-3d transition-transform duration-700">
+                            <div className="absolute inset-0 bg-[#4B3621] backface-hidden flex items-center justify-center">
+                                <svg className="absolute inset-0 w-full h-full" style={{ stroke: "#F9F7F2", opacity: 0.2 }}>
+                                    <line x1="50%" y1="0" x2="50%" y2="100%" strokeWidth="0.5" />
+                                    <line x1="0" y1="50%" x2="100%" y2="50%" strokeWidth="0.5" />
+                                    <circle cx="50%" cy="50%" r="20%" fill="none" strokeWidth="0.5" />
+                                </svg>
+                                <span className={`absolute top-1.5 right-1.5 text-[8px] text-[#F9F7F2] font-bold ${spaceGrotesk.className}`}>
+                                    08
+                                </span>
+                            </div>
+                            <div
+                                className="absolute inset-0 bg-[#F9F7F2] backface-hidden flex flex-col justify-between p-1.5"
+                                style={{ transform: "rotateY(180deg)" }}
+                            >
+                                <div className="flex justify-between items-start text-[#4B3621]">
+                                    <span className={`text-[8px] tracking-tight font-extrabold ${spaceGrotesk.className}`}>
+                                        FCS
+                                    </span>
+                                    <span className={`text-[8px] tracking-tight font-extrabold ${spaceGrotesk.className}`}>
+                                        04
+                                    </span>
+                                </div>
+                                <div className="flex flex-1 flex-col items-center justify-end">
+                                    <span className="font-serif font-bold text-[10px] text-[#1f1f1f] uppercase tracking-tight">
+                                        Focus
+                                    </span>
+                                    <div className="text-center pb-1">
+                                        <p className={`text-[6px] text-[#8C6A5D] uppercase tracking-widest leading-none ${bebas.className}`}>
+                                            Deep Work
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {[1, 2, 3, 4, 5, 6, 7].map((i) => {
+                        const angle = i * 45;
+                        const bg = i % 2 === 0 ? COLORS.coffee : COLORS.clay;
+                        const lineColor = "#F9F7F2";
+
+                        return (
+                            <div
+                                key={i}
+                                className="circle-card absolute w-20 h-28 flex items-center justify-center opacity-0 z-30 origin-center"
+                                style={{ transform: `rotate(${angle}deg) translateY(${circleRadius}) rotate(0deg)` }}
+                            >
+                                <div className="w-full h-full relative flex items-center justify-center overflow-hidden" style={{ backgroundColor: bg }}>
+                                    <svg className="absolute inset-0 w-full h-full" style={{ stroke: lineColor, opacity: 0.3 }}>
+                                        <line x1="50%" y1="0" x2="50%" y2="100%" strokeWidth="0.5" />
+                                        <line x1="0" y1="50%" x2="100%" y2="50%" strokeWidth="0.5" />
+                                        <circle cx="50%" cy="50%" r="20%" fill="none" strokeWidth="0.5" />
+                                    </svg>
+                                    <span className={`absolute top-1.5 right-1.5 text-[8px] font-extrabold text-[#F9F7F2] ${spaceGrotesk.className}`}>
+                                        {i < 10 ? `0${i}` : i}
+                                    </span>
+                                </div>
+                            </div>
+                        );
+                    })}
+
+                    {ARCHETYPES.map((card, i) => (
+                        <div
+                            key={`spread-${card.id}`}
+                            ref={el => { if (el) spreadCardsRef.current[i] = el }}
+                            className="absolute w-20 h-28 perspective-1000 z-20 opacity-0"
+                        >
+                            <div className="spread-card-inner w-full h-full relative transform-style-3d">
+                                <div
+                                    className="absolute inset-0 backface-hidden flex items-center justify-center"
+                                    style={{ backgroundColor: card.backColor }}
+                                >
+                                    <svg className="absolute inset-0 w-full h-full" style={{ stroke: "#F9F7F2", opacity: 0.2 }}>
+                                        <line x1="50%" y1="0" x2="50%" y2="100%" strokeWidth="0.5" />
+                                        <line x1="0" y1="50%" x2="100%" y2="50%" strokeWidth="0.5" />
+                                        <circle cx="50%" cy="50%" r="20%" fill="none" strokeWidth="0.5" />
+                                    </svg>
+                                    <div className="w-1.5 h-1.5 bg-[#F9F7F2] rounded-full" />
+                                </div>
+                                <div
+                                    className="absolute inset-0 bg-[#F9F7F2] backface-hidden flex flex-col justify-between p-1.5"
+                                    style={{ transform: "rotateY(180deg)" }}
+                                >
+                                    <div className="flex justify-between items-start text-[#4B3621]">
+                                        <span className={`text-[8px] tracking-tight font-extrabold ${spaceGrotesk.className}`}>
+                                            {card.code}
+                                        </span>
+                                        <span className={`text-[8px] tracking-tight font-extrabold ${spaceGrotesk.className}`}>
+                                            {card.number}
+                                        </span>
+                                    </div>
+                                    <div className="flex flex-1 flex-col items-center justify-end">
+                                        <span className="font-serif font-bold text-[10px] text-[#1f1f1f] uppercase tracking-tight">
+                                            {card.label}
+                                        </span>
+                                        <div className="text-center pb-1">
+                                            <p className={`text-[6px] text-[#8C6A5D] uppercase tracking-widest leading-none ${bebas.className}`}>
+                                                {card.footerText}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+
+                </div>
+            </div>
+
+            <div className="w-full text-center relative z-40 flex flex-col items-center justify-end gap-10">
+                <div className="hero-text-element overflow-hidden h-6">
+                    <p ref={taglineRef} className="font-sans text-[9px] md:text-xs tracking-[0.25em] text-[var(--coffee)] opacity-0 uppercase font-medium">
+                        The Journal for Minds that Wander
+                    </p>
+                </div>
+                <div className="hero-text-element relative flex justify-center -mb-4">
+                    <span
+                        ref={logoRef}
+                        className={`text-[18vw] leading-[0.6] font-bold tracking-[-0.015em] text-[var(--coffee)] select-none pointer-events-none origin-bottom ${bebas.className}`}
+                    >
+                        SEREIN
+                    </span>
+                </div>
+            </div>
+
+        </section>
+    );
+};
+
+export default Hero;

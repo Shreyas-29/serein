@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
+@theme {
+    --font-serif: var(--font-heading);
+    --font-sans: var(--font-base);
+    --color-sand: #F5EDE4;
+    --color-cream: #FFF9F5;
+    --color-coffee: #3E2723;
+    --color-brown: #8B6F47;
+    --color-gold: #D4A574;
+    --color-sage: #9CAF88;
+
+    --font-general: var(--font-general);
+    --font-bebas: var(--font-bebas);
+
+    --font-weight-book: 450;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+    --sand: #e6dfd6;
+    --cream: #FFF9F5;
+    --coffee: #2C1810;
+    --brown: #8B6F47;
+    --gold: #D4A574;
+    --sage: #9CAF88;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+    --foreground: var(--coffee);
+    --background: var(--sand);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--sand);
+    color: var(--coffee);
+    font-family: var(--font-general);
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    color: var(--coffee);
+}
+
+::-webkit-scrollbar {
+    /* width: 0;
+    display: none !important; */
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.transform-style-3d {
+    transform-style: preserve-3d;
+}
+
+.perspective-1000 {
+    perspective: 1000px;
+}
+
+.backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
 }
