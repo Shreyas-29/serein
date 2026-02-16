@@ -21,7 +21,7 @@ const ARCHETYPES = [
     { id: "growth", label: "GROWTH", code: "GRW", number: "01", footerText: "COMPOUNDING", backColor: COLORS.clay },
 ];
 
- const Hero = () => {
+const Hero = () => {
     const containerRef = useRef<HTMLDivElement>(null);
     const animationStageRef = useRef<HTMLDivElement>(null);
     const centerCardRef = useRef<HTMLDivElement>(null);
