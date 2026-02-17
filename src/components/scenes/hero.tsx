@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Bebas_Neue, Space_Grotesk } from "next/font/google";
+import GridBackground from "@/components/layout/grid-background";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"] });
 const bebas = Bebas_Neue({ weight: "400" });
@@ -22,6 +23,7 @@ const ARCHETYPES = [
 ];
 
 const Hero = () => {
+
     const containerRef = useRef<HTMLDivElement>(null);
     const animationStageRef = useRef<HTMLDivElement>(null);
     const centerCardRef = useRef<HTMLDivElement>(null);
@@ -153,6 +155,9 @@ const Hero = () => {
     return (
         <section ref={containerRef} className="relative min-h-screen overflow-hidden flex flex-col items-center justify-end pb-8">
 
+            <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
+                <GridBackground />
+            </div>
 
             <div
                 ref={animationStageRef}

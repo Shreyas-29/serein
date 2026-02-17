@@ -38,7 +38,7 @@ const FocusPortal = () => {
                 scrollTrigger: {
                     trigger: containerRef.current,
                     start: "top top",
-                    end: "+=320%", // Tightened significantly
+                    end: "+=150%", // Tightened even more to kill dead space
                     pin: true,
                     scrub: 1,
                 }
@@ -185,7 +185,7 @@ const FocusPortal = () => {
                 ease: "power2.in"
             });
 
-            tl.to(portalRef.current, {
+            tl.to([portalRef.current, gridRef.current], {
                 autoAlpha: 0,
                 duration: 0.5,
                 ease: "none"
@@ -205,7 +205,7 @@ const FocusPortal = () => {
                 style={{ clipPath: "inset(100% 40% 0% 40%)" }}
             >
                 {/* Background Grid */}
-                <div ref={gridRef} className="absolute inset-0 w-full h-full flex justify-center pointer-events-none">
+                {/* <div ref={gridRef} className="absolute inset-0 w-full h-full flex justify-center pointer-events-none">
                     {[10, 30, 50, 70, 90].map((pos) => (
                         <div
                             key={pos}
@@ -216,7 +216,7 @@ const FocusPortal = () => {
                             <div className="w-px h-full bg-(--sand)"></div>
                         </div>
                     ))}
-                </div>
+                </div> */}
 
                 {/* Main Manifesto Text */}
                 <div ref={textRef} className="text-center max-w-5xl px-4 relative z-10">

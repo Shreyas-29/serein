@@ -4,7 +4,7 @@ import React from "react";
 
 const GridBackground = () => {
     return (
-        <div className="fixed inset-0 w-full h-full flex justify-center pointer-events-none z-0">
+        <div className="absolute inset-0 w-full h-full flex justify-center pointer-events-none z-0">
             {[10, 30, 50, 70, 90].map((pos) => (
                 <div
                     key={pos}

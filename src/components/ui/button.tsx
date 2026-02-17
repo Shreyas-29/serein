@@ -6,19 +6,17 @@ import gsap from "gsap"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border border-transparent font-sans text-[10px] font-medium uppercase tracking-[0.12em] transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 hover:",
+  "inline-flex cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full border-0 font-sans text-[10px] font-medium uppercase transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 overflow-hidden",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        destructive:
-          "bg-destructive/10 text-destructive border-destructive/40 hover:bg-destructive/20",
-        outline: "bg-transparent text-foreground border-border hover:bg-muted",
-        secondary:
-          "bg-secondary text-foreground border-border hover:bg-accent",
+        default: "relative bg-coffee text-sand hover:text-coffee transition-colors isolate",
+        destructive: "bg-destructive/10 text-destructive border border-destructive/40 hover:bg-destructive/20",
+        outline: "bg-transparent text-foreground border border-border hover:bg-muted",
+        secondary: "bg-secondary text-foreground border border-border hover:bg-accent",
         ghost: "bg-transparent text-foreground hover:bg-muted",
         white: "bg-white text-[var(--coffee)] hover:bg-[var(--coffee)] hover:text-[var(--sand)]",
-        liquid: "relative overflow-hidden bg-transparent text-(--coffee) border-[1px] border-[#2f2303] hover:text-(--sand) transition-colors isolate",
+        liquid: "relative bg-transparent text-(--coffee) border border-[#2f2303] hover:text-(--sand) transition-colors isolate",
       },
       size: {
         default: "h-9 px-4",
@@ -49,27 +47,23 @@ const Button = React.forwardRef<
   const internalRef = React.useRef<HTMLButtonElement>(null)
   const blobRef = React.useRef<HTMLSpanElement>(null)
 
-  // Merge refs
   React.useImperativeHandle(ref, () => internalRef.current as HTMLButtonElement)
 
+  const isLiquid = variant === "liquid" || variant === "default"
+
   React.useEffect(() => {
-    if (variant === "liquid" && blobRef.current && internalRef.current) {
+    if (isLiquid && blobRef.current && internalRef.current) {
       const button = internalRef.current
       const blob = blobRef.current
 
-      // Initial state - Force immediate set to prevent FOUC / styling conflicts
       gsap.set(blob, {
-        xPercent: -110, // Start slightly further out
+        xPercent: -115,
         scale: 1,
       })
 
       const handleMouseEnter = () => {
         gsap.to(blob, {
-          xPercent: 0, // Move to cover the button. Since width is 180%, -10% helps position the curve better? 
-          // Actually, if we want to cover fully, xPercent: 0 usually moves the left edge to 0.
-          // The blob is left-0. 
-          // If xPercent is 0, it starts at left 0.
-          // Since width is 180%, it covers the button.
+          xPercent: 0,
           duration: 0.6,
           ease: "none",
         })
@@ -77,8 +71,8 @@ const Button = React.forwardRef<
 
       const handleMouseLeave = () => {
         gsap.to(blob, {
-          xPercent: -110,
-          duration: 1,
+          xPercent: -115,
+          duration: 0.8,
           ease: "power4.out",
         })
       }
@@ -91,7 +85,7 @@ const Button = React.forwardRef<
         button.removeEventListener("mouseleave", handleMouseLeave)
       }
     }
-  }, [variant])
+  }, [variant, isLiquid])
 
   return (
     <Comp
@@ -102,10 +96,13 @@ const Button = React.forwardRef<
       ref={internalRef}
       {...props}
     >
-      {variant === "liquid" && (
+      {isLiquid && (
         <span
           ref={blobRef}
-          className="absolute left-0 top-1/2 -translate-y-1/2 w-[180%] h-[400%] bg-(--coffee) z-0 rounded-[100%]"
+          className={cn(
+            "absolute left-0 top-1/2 -translate-y-1/2 w-[180%] h-[400%] z-0 rounded-[100%]",
+            variant === "default" ? "bg-gold" : "bg-coffee"
+          )}
         />
       )}
       <span className="relative z-10 flex items-center gap-2">

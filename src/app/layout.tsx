@@ -4,6 +4,7 @@ import { bebas, fontBase, fontHeading, general } from "@/constants/fonts";
 import SmoothScroll from "@/components/smooth-scroll";
 import Navbar from "@/components/navbar";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
     title: "Serein — A Quiet Wellness Journal",
@@ -18,7 +19,10 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="en" suppressHydrationWarning>
-            <body className={`${fontBase.variable} ${fontHeading.variable} ${general.variable} ${bebas.variable} antialiased`}>
+            <body className={cn(
+                "antialiased bg-sand font-book",
+                fontBase.variable, fontHeading.variable, general.variable, bebas.variable,
+            )}>
                 <Navbar />
                 <SmoothScroll />
                 {children}

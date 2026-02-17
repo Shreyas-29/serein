@@ -7,7 +7,7 @@ import AppShowcase from "@/components/scenes/app-showcase";
 const HomePage = () => {
     return (
         <main className="w-full relative bg-(--sand) z-0">
-            <GridBackground />
+            {/* <GridBackground /> */}
 
             <div className="w-full relative z-0">
                 <Hero />
