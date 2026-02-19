@@ -62,7 +62,7 @@ const AppShowcase = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative bg-(--sand) -mt-[50vh] pb-0 z-10">
+        <section ref={containerRef} className="relative bg-(--sand) -mt-[25vh] pb-0 z-60">
             <div className="max-w-4xl mx-auto px-4 text-center">
                 <h2 className={cn(
                     "text-coffee text-4xl md:text-7xl tracking-tight leading-[0.9]",
@@ -71,7 +71,7 @@ const AppShowcase = () => {
                     YOUR SYSTEM, ANYWHERE
                 </h2>
                 <p className="text-brown font-serif max-w-lg mx-auto text-sm md:text-lg leading-relaxed mt-4">
-                    A guided methodology designed to regulate your focus, deepen clarity, and bring structure to your daily life.
+                    A guided methodology designed to regulate your focus, deepen clarity, and bring structure to your daily life
                 </p>
                 <div className="mt-8">
                     <Button
@@ -88,11 +88,11 @@ const AppShowcase = () => {
                 <div className="relative w-full max-w-7xl px-4 flex items-center justify-center h-full">
 
                     <div ref={cardsRef} className="absolute inset-0 z-20 pointer-events-none">
-                        <div className="absolute top-[18%] left-0 right-0 flex justify-center gap-[400px] md:gap-[600px] lg:gap-[700px]">
+                        <div className="absolute top-[18%] left-0 right-0 flex justify-center gap-100 md:gap-150 lg:gap-175">
                             {features.slice(0, 2).map((feature, idx) => (
                                 <div
                                     key={idx}
-                                    className={cn("feature-card opacity-0 lg:max-w-[300px] bg-white p-6 rounded-2xl text-left")}
+                                    className={cn("feature-card opacity-0 lg:max-w-75 bg-white p-6 rounded-2xl text-left")}
                                 >
                                     <div className="size-10 bg-coffee rounded-xl flex items-center justify-center">
                                         <feature.icon className="text-sand size-5" />
@@ -107,11 +107,11 @@ const AppShowcase = () => {
                             ))}
                         </div>
 
-                        <div className="absolute bottom-[20%] left-0 right-0 flex justify-center gap-[300px] md:gap-[400px] lg:gap-[450px]">
+                        <div className="absolute bottom-[20%] left-0 right-0 flex justify-center gap-100 md:gap-150 lg:gap-175">
                             {features.slice(2, 4).map((feature, idx) => (
                                 <div
                                     key={idx + 2}
-                                    className={cn("feature-card opacity-0 lg:max-w-[300px] bg-white p-6 rounded-2xl text-left")}
+                                    className={cn("feature-card opacity-0 lg:max-w-75 bg-white p-6 rounded-2xl text-left")}
                                 >
                                     <div className="size-10 bg-coffee rounded-xl flex items-center justify-center">
                                         <feature.icon className="text-sand size-5" />
@@ -127,7 +127,7 @@ const AppShowcase = () => {
                         </div>
                     </div>
 
-                    <div ref={phoneRef} className="relative z-10 w-[280px] h-[560px] md:w-[320px] md:h-[640px] flex items-center justify-center pointer-events-none">
+                    <div ref={phoneRef} className="relative z-10 w-70 h-140 md:w-[320px] md:h-160 flex items-center justify-center pointer-events-none">
                         <Image
                             src="/images/mockup.png"
                             alt="Serein App"
