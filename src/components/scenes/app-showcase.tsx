@@ -33,7 +33,7 @@ const AppShowcase = () => {
                 scrollTrigger: {
                     trigger: stickyRef.current,
                     start: "top top",
-                    end: "+=250%",
+                    end: "+=300%",
                     pin: true,
                     scrub: 1,
                 }
@@ -62,8 +62,8 @@ const AppShowcase = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative bg-(--sand) pt-10 pb-0">
-            <div className="max-w-4xl mx-auto px-4 text-center mb-0">
+        <section ref={containerRef} className="relative bg-(--sand) -mt-[50vh] pb-0 z-10">
+            <div className="max-w-4xl mx-auto px-4 text-center">
                 <h2 className={cn(
                     "text-coffee text-4xl md:text-7xl tracking-tight leading-[0.9]",
                     bebas.className,
