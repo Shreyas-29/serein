@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Bebas_Neue } from "next/font/google";
-import { Brain, Layers, LineChart, ChevronRight } from "lucide-react";
+import { Fingerprint, LayoutGrid, Blocks, Activity } from "lucide-react";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -12,10 +12,10 @@ import { Button } from "@/components/ui/button";
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
 const features = [
-    { title: "Identity-Based", desc: "Track who you're becoming, not just what you do. Shift metrics from output to outcome.", icon: Brain },
-    { title: "Environment", desc: "Design your space. Make the right choice easy with tools to optimize your surroundings.", icon: Layers },
-    { title: "Habit Stacking", desc: "Chain habits together. Build unbreakable momentum without relying on willpower.", icon: LineChart },
-    { title: "Reflection", desc: "Review your data. Iterate your system. Continuous improvement, visualized.", icon: ChevronRight },
+    { title: "Identity Based", desc: "Track who you're becoming, not just what you do. Shift metrics from output to outcome.", icon: Fingerprint },
+    { title: "Environment", desc: "Design your space. Make the right choice easy with tools to optimize your surroundings.", icon: LayoutGrid },
+    { title: "Habit Stacking", desc: "Chain habits together. Build unbreakable momentum without relying on willpower.", icon: Blocks },
+    { title: "Reflection", desc: "Review your data. Iterate your system. Continuous improvement, visualized.", icon: Activity },
 ];
 
 const AppShowcase = () => {
@@ -24,6 +24,7 @@ const AppShowcase = () => {
     const stickyRef = useRef<HTMLDivElement>(null);
     const phoneRef = useRef<HTMLDivElement>(null);
     const cardsRef = useRef<HTMLDivElement>(null);
+    const lineRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
@@ -38,6 +39,22 @@ const AppShowcase = () => {
                     scrub: 1,
                 }
             });
+
+            // Draw line connecting from previous section
+            gsap.fromTo(lineRef.current,
+                { scaleY: 0 },
+                {
+                    scaleY: 1,
+                    transformOrigin: "top center",
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: "top bottom",
+                        end: "bottom center",
+                        scrub: true,
+                    }
+                }
+            );
 
             const cards = cardsRef.current?.querySelectorAll(".feature-card");
             if (cards) {
@@ -62,25 +79,35 @@ const AppShowcase = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative bg-(--sand) -mt-[25vh] pb-0 z-60">
-            <div className="max-w-4xl mx-auto px-4 text-center">
-                <h2 className={cn(
-                    "text-coffee text-4xl md:text-7xl tracking-tight leading-[0.9]",
-                    bebas.className,
-                )}>
-                    YOUR SYSTEM, ANYWHERE
-                </h2>
-                <p className="text-brown font-serif max-w-lg mx-auto text-sm md:text-lg leading-relaxed mt-4">
-                    A guided methodology designed to regulate your focus, deepen clarity, and bring structure to your daily life
-                </p>
-                <div className="mt-8">
-                    <Button
-                        size="lg"
-                        variant="default"
-                        className="text-sm lg:px-8 lg:h-12"
-                    >
-                        Download App
-                    </Button>
+        <section ref={containerRef} className="relative bg-(--sand) pt-0 pb-0 z-60 overflow-hidden">
+            {/* The continuing line */}
+            <div className="absolute top-0 bottom-[40%] left-[24px] md:left-1/2 md:-translate-x-1/2 w-px border-l border-dashed border-(--brown)/40 pointer-events-none z-0"></div>
+
+            <div
+                className="absolute top-0 bottom-[40%] left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-(--coffee) pointer-events-none z-0"
+                ref={lineRef}
+            />
+
+            <div className="relative z-10 max-w-4xl mx-auto px-4 text-center mt-24">
+                <div className="bg-(--sand) inline-block px-4 py-8 md:px-12">
+                    <h2 className={cn(
+                        "text-coffee text-4xl md:text-7xl tracking-tight leading-[0.9]",
+                        bebas.className,
+                    )}>
+                        YOUR SYSTEM, ANYWHERE
+                    </h2>
+                    <p className="text-brown font-serif max-w-lg mx-auto text-sm md:text-lg leading-relaxed mt-4">
+                        A guided methodology designed to regulate your focus, deepen clarity, and bring structure to your daily life
+                    </p>
+                    <div className="mt-8">
+                        <Button
+                            size="lg"
+                            variant="default"
+                            className="text-sm lg:px-8 lg:h-12"
+                        >
+                            Download App
+                        </Button>
+                    </div>
                 </div>
             </div>
 
@@ -92,15 +119,15 @@ const AppShowcase = () => {
                             {features.slice(0, 2).map((feature, idx) => (
                                 <div
                                     key={idx}
-                                    className={cn("feature-card opacity-0 lg:max-w-75 bg-white p-6 rounded-2xl text-left")}
+                                    className={cn("feature-card opacity-0 w-[280px] lg:w-[320px] min-h-[220px] bg-white p-4 lg:p-6 rounded-xl lg:rounded-2xl text-left flex flex-col")}
                                 >
-                                    <div className="size-10 bg-coffee rounded-xl flex items-center justify-center">
-                                        <feature.icon className="text-sand size-5" />
+                                    <div className="size-12 bg-coffee rounded-xl flex items-center justify-center shrink-0">
+                                        <feature.icon className="text-sand size-6" />
                                     </div>
                                     <h3 className={cn("text-2xl text-coffee mt-6", bebas.className)}>
                                         {feature.title}
                                     </h3>
-                                    <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-1">
+                                    <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
                                         {feature.desc}
                                     </p>
                                 </div>
@@ -111,15 +138,15 @@ const AppShowcase = () => {
                             {features.slice(2, 4).map((feature, idx) => (
                                 <div
                                     key={idx + 2}
-                                    className={cn("feature-card opacity-0 lg:max-w-75 bg-white p-6 rounded-2xl text-left")}
+                                    className={cn("feature-card opacity-0 w-[280px] lg:w-[320px] min-h-[220px] bg-white p-4 lg:p-6 rounded-xl lg:rounded-2xl text-left flex flex-col")}
                                 >
-                                    <div className="size-10 bg-coffee rounded-xl flex items-center justify-center">
-                                        <feature.icon className="text-sand size-5" />
+                                    <div className="size-12 bg-coffee rounded-xl flex items-center justify-center shrink-0">
+                                        <feature.icon className="text-sand size-6" />
                                     </div>
                                     <h3 className={cn("text-2xl text-coffee mt-6", bebas.className)}>
                                         {feature.title}
                                     </h3>
-                                    <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-1">
+                                    <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
                                         {feature.desc}
                                     </p>
                                 </div>

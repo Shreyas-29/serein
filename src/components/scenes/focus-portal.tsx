@@ -463,11 +463,16 @@ const FocusPortal = () => {
                 ease: "power2.inOut"
             }, "<");
 
-            // --- Phase 6: Exit Transition (Dot to Top & Section Reveal) ---
+            // --- Phase 6: Exit Transition (Dot morphs into line and shoots down to connect) ---
+            const isMobile = window.innerWidth < 768;
             tl.to(dotRef.current, {
-                y: "-30vh",
-                opacity: 0,
-                duration: 0.5,
+                y: "50vh", // Shoot to the bottom edge
+                x: isMobile ? `-${window.innerWidth / 2 - 25}px` : "0", // Align with left edge on mobile (24px + 1px center offset to perfectly match the 2px w line), center on desktop
+                width: "2px", // Squish into a line
+                borderRadius: "0%",
+                height: "150px", // Stretch the line
+                backgroundColor: "#2C1810", // Stay coffee colored
+                duration: 0.8,
                 ease: "power2.in"
             });
 
@@ -475,7 +480,8 @@ const FocusPortal = () => {
                 autoAlpha: 0,
                 duration: 0.5,
                 ease: "none"
-            }, "<");
+            }, "-=0.2"); // Reveal the next section a bit earlier
+
 
 
         }, containerRef);

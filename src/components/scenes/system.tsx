@@ -3,111 +3,133 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Brain, Layers, LineChart, ChevronRight } from "lucide-react";
+import { Bebas_Neue } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
+
+const principles = [
+    { title: "Identity", subtitle: "Who you're becoming" },
+    { title: "Environment", subtitle: "Your space shapes you" },
+    { title: "Habits", subtitle: "Momentum without willpower" },
+    { title: "Reflection", subtitle: "Iterate your system" }
+];
 
 const System = () => {
-    const sceneRef = useRef(null);
     const containerRef = useRef<HTMLDivElement>(null);
+    const circlesRef = useRef<HTMLDivElement>(null);
+    const principlesRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
 
-        const scroller = containerRef.current;
-        if (!scroller) return;
+        const ctx = gsap.context(() => {
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: containerRef.current,
+                    start: "top center",
+                    end: "center center",
+                    scrub: 1,
+                }
+            });
 
-        const totalScroll = scroller.scrollWidth - window.innerWidth;
+            // Animate concentric circles expanding
+            const circles = circlesRef.current?.querySelectorAll(".circle");
+            if (circles) {
+                circles.forEach((circle, i) => {
+                    tl.fromTo(circle,
+                        { scale: 0, opacity: 0 },
+                        { scale: 1, opacity: 0.6, duration: 0.8, ease: "power2.out" },
+                        i * 0.08
+                    );
+                });
+            }
 
-        const anim = gsap.to(scroller, {
-            x: -totalScroll,
-            ease: "none",
-            scrollTrigger: {
-                trigger: sceneRef.current,
-                pin: true,
-                start: "top top",
-                end: () => `+=${totalScroll}`,
-                scrub: 1,
-            },
-        });
+            // Animate principles in
+            const priciples = principlesRef.current?.querySelectorAll(".principle");
+            if (priciples) {
+                priciples.forEach((principle, i) => {
+                    const angle = (i / 4) * Math.PI * 2 - Math.PI / 2;
+                    const offsetX = Math.cos(angle) * 80;
+                    const offsetY = Math.sin(angle) * 80;
 
-        return () => {
-            anim.kill();
-        };
+                    tl.fromTo(principle,
+                        { opacity: 0, x: offsetX, y: offsetY },
+                        { opacity: 1, x: 0, y: 0, duration: 1, ease: "power3.out" },
+                        0.2 + i * 0.12
+                    );
+                });
+            }
+        }, containerRef);
+
+        return () => ctx.revert();
     }, []);
 
-    const cardsContent = [
-        {
-            title: "Behavioral Engineering",
-            desc: "Willpower is finite. Systems are forever.",
-            icon: <Brain size={48} className="text-(--gold)" />,
-            feature: "Introduction"
-        },
-        {
-            title: "Habit Stacking",
-            desc: "Attach a new habit to an existing one. 'After I pour coffee, I will meditate.'",
-            icon: <Layers size={48} className="text-(--coffee)" />,
-            feature: "Core Principle"
-        },
-        {
-            title: "Visual Clarity",
-            desc: "Immediate feedback loops without the shame. See progress, not streaks.",
-            icon: <LineChart size={48} className="text-(--sage)" />,
-            feature: "Design Philosophy"
-        },
-        {
-            title: "Identity Shift",
-            desc: "Don't just change what you do. Change who you are.",
-            icon: <div className="w-12 h-12 bg-(--coffee) rounded-full animate-pulse" />,
-            feature: "End Goal"
-        },
-        {
-            title: "Start Now",
-            desc: "Your ritual begins today.",
-            icon: <ChevronRight size={48} className="text-(--gold)" />,
-            feature: "Action"
-        }
-    ];
-
     return (
-        <section ref={sceneRef} className="scene h-screen bg-(--sand) flex flex-col justify-center overflow-hidden relative">
+        <section ref={containerRef} className="relative min-h-screen w-full bg-(--sand) flex items-center justify-center overflow-hidden z-10 pt-20 pb-20">
+            <div className="relative w-full h-full flex flex-col items-center justify-center px-4">
 
-            <div className="absolute top-12 left-12 md:left-24 z-10 w-full max-w-md pointer-events-none mix-blend-multiply">
-                <span className="section-badge text-(--coffee)/60">
-                    The Methodology
-                </span>
-                <h2 className="text-[10vw] md:text-[5vw] font-serif leading-none tracking-tight text-(--coffee)">
-                    Science <br /> <span className="italic opacity-80">in Motion.</span>
-                </h2>
-            </div>
+                {/* Title */}
+                <div className="text-center mb-32 pointer-events-none">
+                    <h2 className={cn(
+                        "text-coffee text-5xl md:text-6xl tracking-tight leading-[0.9] mb-4",
+                        bebas.className,
+                    )}>
+                        The System
+                    </h2>
+                    <p className="text-coffee/50 text-sm md:text-base max-w-md mx-auto">
+                        Four pillars, one approach
+                    </p>
+                </div>
 
-            <div ref={containerRef} className="flex px-[10vw] space-x-[5vw] w-max h-[60vh] md:h-[70vh] items-end pb-12">
-                {cardsContent.map((card, idx) => (
-                    <div
-                        key={idx}
-                        className="relative w-[80vw] md:w-[35vw] h-full flex flex-col justify-between p-12 md:p-16 border border-(--coffee)/10 rounded-4xl bg-(--cream) hover:scale-[1.02] transition-transform duration-500 ease-out group overflow-hidden cursor-pointer"
-                    >
-                        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cardboard-flat.png')] opacity-20 pointer-events-none" />
+                {/* Concentric Circles */}
+                <div ref={circlesRef} className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    {[1, 2, 3, 4, 5].map((i) => (
+                        <div
+                            key={i}
+                            className="circle absolute border border-coffee/20"
+                            style={{
+                                width: `${120 + i * 80}px`,
+                                height: `${120 + i * 80}px`,
+                                borderRadius: "50%",
+                            }}
+                        />
+                    ))}
+                </div>
 
-                        <div className="relative z-10">
-                            <div className="mb-12 opacity-80 group-hover:opacity-100 transition-opacity transform group-hover:-translate-y-2 duration-300">
-                                {card.icon}
+                {/* Principles Positioned Radially */}
+                <div ref={principlesRef} className="relative z-20 w-96 h-96 flex items-center justify-center">
+                    {principles.map((principle, i) => {
+                        const angle = (i / 4) * Math.PI * 2 - Math.PI / 2;
+                        const radius = 160;
+                        const x = Math.cos(angle) * radius;
+                        const y = Math.sin(angle) * radius;
+
+                        return (
+                            <div
+                                key={i}
+                                className="principle absolute w-40 flex flex-col items-center justify-center text-center"
+                                style={{
+                                    left: "50%",
+                                    top: "50%",
+                                    transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
+                                }}
+                            >
+                                <div className="w-14 h-14 rounded-full border border-coffee/30 flex items-center justify-center mb-4">
+                                    <span className={cn("text-sm font-bold text-coffee/70", bebas.className)}>
+                                        {String(i + 1).padStart(2, '0')}
+                                    </span>
+                                </div>
+                                <h3 className={cn("text-xl text-coffee mb-2", bebas.className)}>
+                                    {principle.title}
+                                </h3>
+                                <p className="text-xs text-coffee/50 leading-relaxed">
+                                    {principle.subtitle}
+                                </p>
                             </div>
-                            <span className="text-xs uppercase tracking-widest text-(--brown)/60 font-bold mb-4 block">
-                                {card.feature}
-                            </span>
-                            <h3 className="text-[8vw] md:text-[3vw] font-serif text-(--coffee) leading-[0.9] group-hover:text-(--gold) transition-colors duration-300">
-                                {card.title}
-                            </h3>
-                        </div>
-
-                        <p className="relative z-10 text-lg md:text-xl font-sans text-(--coffee)/70 max-w-sm leading-relaxed group-hover:text-(--coffee) transition-colors delay-100">
-                            {card.desc}
-                        </p>
-                    </div>
-                ))}
-            </div>
-
-            <div className="absolute bottom-12 left-12 w-full flex gap-4 text-[10px] uppercase font-sans tracking-widest text-(--coffee)/30">
-                <span>Scroll Right &rarr;</span>
+                        );
+                    })}
+                </div>
             </div>
         </section>
     );
