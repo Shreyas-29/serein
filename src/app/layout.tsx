@@ -5,12 +5,9 @@ import SmoothScroll from "@/components/smooth-scroll";
 import Navbar from "@/components/navbar";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { constructMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-    title: "Serein — A Quiet Wellness Journal",
-    description:
-        "A calm, editorial wellness app for gentle habits, clarity, and quiet reflection.",
-};
+export const metadata = constructMetadata();
 
 export default function RootLayout({
     children,
