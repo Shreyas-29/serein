@@ -9,8 +9,6 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
-
 const features = [
     { title: "Identity Based", desc: "Track who you're becoming, not just what you do. Shift metrics from output to outcome.", icon: Fingerprint },
     { title: "Environment", desc: "Design your space. Make the right choice easy with tools to optimize your surroundings.", icon: LayoutGrid },
@@ -80,19 +78,17 @@ const AppShowcase = () => {
 
     return (
         <section ref={containerRef} className="relative bg-(--sand) pt-0 pb-0 z-60 overflow-hidden">
-            {/* The continuing line */}
-            <div className="absolute top-0 bottom-[40%] left-[24px] md:left-1/2 md:-translate-x-1/2 w-px border-l border-dashed border-(--brown)/40 pointer-events-none z-0"></div>
+            <div className="absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-px border-l border-dashed border-(--brown)/40 pointer-events-none z-0"></div>
 
             <div
-                className="absolute top-0 bottom-[40%] left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-(--coffee) pointer-events-none z-0"
+                className="absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-(--coffee) pointer-events-none z-0"
                 ref={lineRef}
             />
 
             <div className="relative z-10 max-w-4xl mx-auto px-4 text-center mt-24">
                 <div className="bg-(--sand) inline-block px-4 py-8 md:px-12">
                     <h2 className={cn(
-                        "text-coffee text-4xl md:text-7xl tracking-tight leading-[0.9]",
-                        bebas.className,
+                        "text-coffee text-4xl md:text-7xl tracking-tight leading-[0.9] font-bebas!",
                     )}>
                         YOUR SYSTEM, ANYWHERE
                     </h2>
@@ -124,7 +120,7 @@ const AppShowcase = () => {
                                     <div className="size-12 bg-coffee rounded-xl flex items-center justify-center shrink-0">
                                         <feature.icon className="text-sand size-6" />
                                     </div>
-                                    <h3 className={cn("text-2xl text-coffee mt-6", bebas.className)}>
+                                    <h3 className={cn("text-2xl text-coffee mt-6 font-bebas")}>
                                         {feature.title}
                                     </h3>
                                     <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
@@ -143,7 +139,7 @@ const AppShowcase = () => {
                                     <div className="size-12 bg-coffee rounded-xl flex items-center justify-center shrink-0">
                                         <feature.icon className="text-sand size-6" />
                                     </div>
-                                    <h3 className={cn("text-2xl text-coffee mt-6", bebas.className)}>
+                                    <h3 className={cn("text-2xl text-coffee mt-6 font-bebas")}>
                                         {feature.title}
                                     </h3>
                                     <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
@@ -166,6 +162,8 @@ const AppShowcase = () => {
 
                 </div>
             </div>
+
+            <div className="h-[10vh] w-full pointer-events-none" />
         </section>
     );
 };

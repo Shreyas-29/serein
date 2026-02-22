@@ -83,7 +83,7 @@ const LogoTunnel = () => {
     };
 
     return (
-        <section ref={containerRef} className="relative h-screen overflow-hidden bg-(--sand) -mt-[100vh] z-30 opacity-0">
+        <section ref={containerRef} className="relative h-screen overflow-hidden bg-(--sand) z-30">
             <div className="w-full h-full flex flex-col items-center justify-center relative overflow-hidden">
                 <div className="w-full relative py-2 md:py-4 border-y border-(--coffee) bg-(--sand) z-20">
                     <div ref={stripRef} className="flex items-center justify-start gap-6 md:gap-12 whitespace-nowrap min-w-max px-8">

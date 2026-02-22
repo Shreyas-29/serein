@@ -106,7 +106,7 @@ const Navbar = () => {
                 className="fixed top-0 left-0 w-full z-100 px-8 md:px-12 py-4 flex justify-between items-center text-(--coffee) invisible"
             >
                 <Link href="/" className="group z-101">
-                    <span className="font-serif text-xl md:text-2xl tracking-wider font-bold">
+                    <span className="text-xl md:text-2xl tracking-wider font-bold font-bebas">
                         SEREIN
                     </span>
                 </Link>

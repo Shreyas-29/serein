@@ -42,14 +42,14 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: var(--font-heading);
     font-weight: 400;
     color: var(--coffee);
+    font-family: var(--font-bebas);
 }
 
 ::-webkit-scrollbar {
-    /* width: 0;
-    display: none !important; */
+    width: 0;
+    display: none !important;
 }
 
 .scene {
