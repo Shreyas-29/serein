@@ -10,6 +10,7 @@ import { ArrowRight } from "lucide-react";
 const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
 const ZenithFooter = () => {
+
     const containerRef = useRef<HTMLDivElement>(null);
     const titleRef = useRef<HTMLHeadingElement>(null);
     const formRef = useRef<HTMLDivElement>(null);
@@ -29,7 +30,6 @@ const ZenithFooter = () => {
                 }
             });
 
-            // "JOIN THE QUIET" scales up as you reach the bottom
             tl.fromTo(titleRef.current,
                 { scale: 0.5, opacity: 0, y: 100 },
                 { scale: 1, opacity: 1, y: 0, ease: "power2.out", duration: 1 }
@@ -66,25 +66,37 @@ const ZenithFooter = () => {
                         One minimalist essay on focus every Sunday. No spam, just signal.
                     </p>
 
-                    <div className="relative w-full max-w-md flex items-center border-b border-[#e6dfd6]/20 pb-2 transition-colors hover:border-[#e6dfd6]/60 focus-within:border-[#e6dfd6]">
+                    <form className="relative w-full max-w-md flex items-center border-b border-[#e6dfd6]/20 pb-2 transition-colors hover:border-[#e6dfd6]/60 focus-within:border-[#e6dfd6]">
                         <input
                             type="email"
+                            required
                             placeholder="YOUR BEST EMAIL"
-                            className="bg-transparent w-full outline-none text-[#e6dfd6] placeholder:text-[#e6dfd6]/40 placeholder:tracking-widest uppercase text-sm px-2 font-bebas font-semibold h-12"
+                            className="bg-transparent w-full outline-none text-[#e6dfd6] placeholder:text-[#e6dfd6]/40 placeholder:tracking-widest tracking-wider uppercase text-sm px-2 font-bebas font-semibold h-12"
                         />
-                        <button className="h-10 w-10 flex items-center justify-center bg-[#e6dfd6] rounded-full hover:scale-105 transition-all shrink-0 group cursor-pointer shadow-lg hover:bg-white text-[#2C1810]">
-                            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                        <button
+                            type="submit"
+                            className="h-10 w-10 flex items-center justify-center bg-[#e6dfd6] rounded-full transition-all shrink-0 group cursor-pointer shadow-lg hover:bg-white text-[#2C1810]"
+                        >
+                            <ArrowRight className="size-4" />
                         </button>
-                    </div>
+                    </form>
                 </div>
             </div>
 
-            <div className="w-full flex flex-col md:flex-row items-center justify-between text-[#e6dfd6]/40 text-xs tracking-widest uppercase font-semibold mt-24 max-w-7xl mx-auto px-6 z-10 border-t border-[#e6dfd6]/10 pt-8">
-                <span>© {new Date().getFullYear()} Serein System</span>
+            <div className="w-full flex flex-col md:flex-row items-center justify-between text-[#e6dfd6]/40 text-xs tracking-widest uppercase font-semibold mt-24 max-w-7xl mx-auto px-6 z-10 pt-8">
+                <span>
+                    © {new Date().getFullYear()} Serein
+                </span>
                 <div className="flex gap-8 mt-4 md:mt-0">
-                    <a href="#" className="hover:text-[#e6dfd6] transition-colors">Manifesto</a>
-                    <a href="#" className="hover:text-[#e6dfd6] transition-colors">Twitter</a>
-                    <a href="#" className="hover:text-[#e6dfd6] transition-colors">Contact</a>
+                    <a href="#" className="hover:text-[#e6dfd6] transition-colors">
+                        Manifesto
+                    </a>
+                    <a href="#" className="hover:text-[#e6dfd6] transition-colors">
+                        Twitter
+                    </a>
+                    <a href="#" className="hover:text-[#e6dfd6] transition-colors">
+                        Contact
+                    </a>
                 </div>
             </div>
 

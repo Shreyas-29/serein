@@ -12,13 +12,13 @@ const bebas = Bebas_Neue({ weight: "400" });
 const COLORS = {
     coffee: "#4B3621",
     clay: "#8C6A5D",
-    sand: "#F9F7F2",
+    sand: "#B89880",
 };
 
 const ARCHETYPES = [
     { id: "clarity", label: "CLARITY", code: "CLR", number: "07", footerText: "MORNING PAGES", backColor: COLORS.clay },
     { id: "peace", label: "PEACE", code: "PCE", number: "10", footerText: "MEDITATION", backColor: COLORS.coffee },
-    { id: "flow", label: "FLOW", code: "FLW", number: "90", footerText: "ULTRADIAN RHYTHM", backColor: COLORS.coffee },
+    { id: "flow", label: "FLOW", code: "FLW", number: "90", footerText: "ULTRADIAN RHYTHM", backColor: COLORS.sand },
     { id: "growth", label: "GROWTH", code: "GRW", number: "01", footerText: "COMPOUNDING", backColor: COLORS.clay },
 ];
 
@@ -47,6 +47,38 @@ const Hero = () => {
             const animationStage = animationStageRef.current;
             const logo = logoRef.current;
             const tagline = taglineRef.current;
+
+            const hasAnimated = sessionStorage.getItem("serein-hero-animated");
+
+            if (hasAnimated === "true") {
+                gsap.set(circleCards.slice(1), { scale: 0, opacity: 0 });
+                gsap.set(mainCard, { y: 0, x: 0, scale: 1.6, opacity: 1 });
+                gsap.set(".main-card-inner", { rotateY: 180 });
+                gsap.set(animationStage, { top: "35%" });
+                gsap.set(logo, { scale: 1, y: 0, opacity: 1, filter: "blur(0px)", transformOrigin: "center bottom" });
+                gsap.set(tagline, { y: 0, opacity: 1 });
+
+                gsap.set(spreadCards, {
+                    scale: 1.6,
+                    opacity: 1,
+                    x: (i) => {
+                        const screenW = window.innerWidth;
+                        const gap = screenW * 0.20;
+                        if (i === 1) return -gap;
+                        if (i === 0) return -gap * 2;
+                        if (i === 2) return gap;
+                        if (i === 3) return gap * 2;
+                        return 0;
+                    }
+                });
+
+                const spreadInner = spreadCards.map(el => el?.querySelector(".spread-card-inner")).filter(Boolean);
+                gsap.set(spreadInner, { rotateY: 180 });
+
+                return;
+            }
+
+            sessionStorage.setItem("serein-hero-animated", "true");
 
             gsap.set(circleCards, { scale: 0, opacity: 0 });
             gsap.set(spreadCards, { scale: 0, opacity: 0, x: 0 });
@@ -209,7 +241,8 @@ const Hero = () => {
 
                     {[1, 2, 3, 4, 5, 6, 7].map((i) => {
                         const angle = i * 45;
-                        const bg = i % 2 === 0 ? COLORS.coffee : COLORS.clay;
+                        const colorSeq = [COLORS.coffee, COLORS.clay, COLORS.sand];
+                        const bg = colorSeq[i % 3];
                         const lineColor = "#F9F7F2";
 
                         return (
@@ -282,14 +315,14 @@ const Hero = () => {
 
             <div className="w-full text-center relative z-40 flex flex-col items-center justify-end gap-10">
                 <div className="hero-text-element overflow-hidden h-6">
-                    <p ref={taglineRef} className="font-sans text-[9px] md:text-xs tracking-[0.25em] text-[var(--coffee)] opacity-0 uppercase font-medium">
+                    <p ref={taglineRef} className="font-sans text-[9px] md:text-xs tracking-[0.25em] text-(--coffee) opacity-0 uppercase font-medium">
                         The Journal for Minds that Wander
                     </p>
                 </div>
                 <div className="hero-text-element relative flex justify-center -mb-4">
                     <span
                         ref={logoRef}
-                        className={`text-[18vw] leading-[0.6] font-bold tracking-[-0.015em] text-[var(--coffee)] select-none pointer-events-none origin-bottom ${bebas.className}`}
+                        className={`text-[18vw] leading-[0.6] font-bold tracking-[-0.015em] text-(--coffee) select-none pointer-events-none origin-bottom ${bebas.className}`}
                     >
                         SEREIN
                     </span>

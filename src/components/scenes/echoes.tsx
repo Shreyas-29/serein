@@ -10,22 +10,38 @@ const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
 
 const testimonials = [
     {
-        quote: "Serein completely removed friction. I stopped fighting myself & started moving with clarity every day.",
+        quote: [
+            "\"Serein completely removed friction.",
+            "I stopped fighting myself & started",
+            "moving with clarity every day.\""
+        ],
         author: "ALEX M.",
         role: "Software Engineer"
     },
     {
-        quote: "The environment design tools alone changed everything. Now, the right choices are finally the easiest ones.",
+        quote: [
+            "\"The environment design tools alone",
+            "changed everything. Now, the right",
+            "choices are finally the easiest ones.\""
+        ],
         author: "SARAH J.",
         role: "Product Designer"
     },
     {
-        quote: "I finally let go the guilt from missed days. Now I just focus on the quiet rhythm of continuous progress.",
+        quote: [
+            "\"No more stress or guilt",
+            "over broken daily streaks.",
+            "Just deep, focused motion.\""
+        ],
         author: "DAVID L.",
         role: "Technical Writer"
     },
     {
-        quote: "I finally understand how to stack my habits seamlessly. It feels like my day is running on autopilot now.",
+        quote: [
+            "\"I finally understand how to stack",
+            "my habits seamlessly. It feels like my",
+            "day is running on autopilot now.\""
+        ],
         author: "ELENA R.",
         role: "Startup Founder"
     }
@@ -46,16 +62,20 @@ const Echoes = () => {
                 scrollTrigger: {
                     trigger: containerRef.current,
                     start: "top top",
-                    end: "+=300%",
+                    end: "+=200%",
                     pin: true,
                     scrub: 1,
                 }
             });
 
             testimonials.forEach((_, i) => {
-                if (!quotesRef.current[i]) return;
+                const el = quotesRef.current[i];
+                if (!el) return;
 
-                tl.fromTo(quotesRef.current[i],
+                const qLines = el.querySelectorAll(".quote-line");
+                const qAuthor = el.querySelector(".quote-author-role");
+
+                tl.fromTo(el,
                     {
                         opacity: 0,
                         filter: "blur(12px)",
@@ -63,22 +83,61 @@ const Echoes = () => {
                     {
                         opacity: 1,
                         filter: "blur(0px)",
-                        duration: 1.5,
+                        duration: 1.2,
                         ease: "power2.out"
-                    }
+                    },
+                    i === 0 ? "" : "-=0.4"
                 );
 
+                if (qLines.length > 0) {
+                    tl.fromTo(qLines,
+                        { y: "120%" },
+                        {
+                            y: "0%",
+                            duration: 1.2,
+                            stagger: 0.15,
+                            ease: "power4.out"
+                        },
+                        "<"
+                    );
+                }
+
+                if (qAuthor) {
+                    tl.fromTo(qAuthor,
+                        { y: "120%" },
+                        { y: "0%", duration: 1.2, ease: "power4.out" },
+                        "<+=0.4"
+                    );
+                }
+
                 // Hold it there
-                tl.to({}, { duration: 0.8 });
+                tl.to({}, { duration: 0.3 });
 
                 // Fade out softly IF it's not the last quote
                 if (i < testimonials.length - 1) {
-                    tl.to(quotesRef.current[i], {
+                    tl.to(el, {
                         opacity: 0,
                         filter: "blur(8px)",
-                        duration: 1.2,
+                        duration: 0.8,
                         ease: "power2.inOut"
                     });
+
+                    if (qLines.length > 0) {
+                        tl.to(qLines, {
+                            y: "-120%",
+                            duration: 0.8,
+                            stagger: 0.1,
+                            ease: "power3.in"
+                        }, "<");
+                    }
+
+                    if (qAuthor) {
+                        tl.to(qAuthor, {
+                            y: "-120%",
+                            duration: 0.8,
+                            ease: "power3.in"
+                        }, "<+=0.1");
+                    }
                 } else {
                     // For the last quote, just add a dummy duration to the timeline 
                     // so it stays on screen while the user finishes scrolling the section
@@ -101,18 +160,31 @@ const Echoes = () => {
                             quotesRef.current[i] = el;
                         }}
                         style={{ opacity: 0 }}
-                        className="absolute w-full px-6 md:px-12 flex flex-col items-center text-center max-w-4xl"
+                        className="absolute w-full px-6 md:px-12 flex justify-center max-w-4xl"
                     >
-                        <p className="w-full max-w-[90vw]md:max-w-4xl text-3xl md:text-5xl lg:text-5xl text-[#e6dfd6] text-balance leading-tight mb-8 mx-auto px-4 md:px-0 line-clamp-3">
-                            {test.quote}
-                        </p>
-                        <div className="flex flex-col items-center absolute -bottom-12 gap-1">
-                            <span className={cn("text-xl md:text-2xl text-sand/80 tracking-wider font-bebas")}>
-                                {test.author}
-                            </span>
-                            <span className="text-xs uppercase tracking-wider text-sand/60">
-                                {test.role}
-                            </span>
+                        <div className="flex flex-col items-center text-center w-full">
+
+                            <div className="flex flex-col items-center w-full mb-8">
+                                {test.quote.map((line, lineIdx) => (
+                                    <div key={lineIdx} className="overflow-hidden pb-1 md:pb-2 w-full text-center flex justify-center">
+                                        <p className="quote-line inline-block max-w-[90vw] md:max-w-4xl text-3xl md:text-5xl lg:text-5xl text-[#e6dfd6] leading-none px-4 md:px-0">
+                                            {line}
+                                        </p>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="overflow-hidden pb-4">
+                                <div className="quote-author-role flex flex-col items-center gap-1">
+                                    <span className={cn("text-xl md:text-2xl text-sand/80 tracking-wider font-bebas")}>
+                                        {test.author}
+                                    </span>
+                                    <span className="text-xs uppercase tracking-wider text-sand/60">
+                                        {test.role}
+                                    </span>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                 ))}
