@@ -21,7 +21,7 @@ const HomePage = () => {
                 <ProgressionPath />
                 <AppShowcase />
                 <Subtraction />
-                {/* <ContextSwitcher /> */}
+                <ContextSwitcher />
                 <Echoes />
                 <LogoTunnel />
                 <ZenithFooter />

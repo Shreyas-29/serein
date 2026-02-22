@@ -28,48 +28,58 @@ const AppShowcase = () => {
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    trigger: stickyRef.current,
-                    start: "top top",
-                    end: "+=300%",
-                    pin: true,
-                    scrub: 1,
+            // Desktop Pinning & Animation
+            const mm = gsap.matchMedia();
+
+            mm.add("(min-width: 768px)", () => {
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: stickyRef.current,
+                        start: "top top",
+                        end: "+=300%",
+                        pin: true,
+                        scrub: 1,
+                    }
+                });
+
+                const cards = cardsRef.current?.querySelectorAll(".feature-card");
+                if (cards) {
+                    const sequence = [0, 1, 2, 3];
+                    sequence.forEach((index, i) => {
+                        const card = cards[index];
+                        const isLeft = index === 0 || index === 2;
+                        tl.fromTo(card,
+                            { opacity: 0, x: isLeft ? -0 : 40 },
+                            { opacity: 1, x: 0, duration: 1, ease: "power2.out" },
+                            i === 0 ? "0" : ">-=0.4"
+                        );
+                        tl.to({}, { duration: 0.2 });
+                    });
                 }
+
+                tl.to({}, { duration: 0.5 });
             });
 
-            // Draw line connecting from previous section
-            gsap.fromTo(lineRef.current,
-                { scaleY: 0 },
-                {
-                    scaleY: 1,
-                    transformOrigin: "top center",
-                    ease: "none",
-                    scrollTrigger: {
-                        trigger: containerRef.current,
-                        start: "top bottom",
-                        end: "bottom center",
-                        scrub: true,
-                    }
-                }
-            );
-
-            const cards = cardsRef.current?.querySelectorAll(".feature-card");
-            if (cards) {
-                const sequence = [0, 1, 2, 3];
-                sequence.forEach((index, i) => {
-                    const card = cards[index];
-                    const isLeft = index === 0 || index === 2;
-                    tl.fromTo(card,
-                        { opacity: 0, x: isLeft ? -0 : 40 },
-                        { opacity: 1, x: 0, duration: 1, ease: "power2.out" },
-                        i === 0 ? "0" : ">-=0.4"
+            // Mobile Fade-in for cards
+            mm.add("(max-width: 767px)", () => {
+                const mobileCards = gsap.utils.toArray(".mobile-feature-card") as HTMLElement[];
+                mobileCards.forEach((card) => {
+                    gsap.fromTo(card,
+                        { opacity: 0, y: 30 },
+                        {
+                            opacity: 1,
+                            y: 0,
+                            duration: 0.8,
+                            ease: "power2.out",
+                            scrollTrigger: {
+                                trigger: card,
+                                start: "top 85%",
+                                toggleActions: "play none none reverse"
+                            }
+                        }
                     );
-                    tl.to({}, { duration: 0.2 });
                 });
-            }
-
-            tl.to({}, { duration: 0.5 });
+            });
 
         }, containerRef);
 
@@ -107,7 +117,40 @@ const AppShowcase = () => {
                 </div>
             </div>
 
-            <div ref={stickyRef} className="relative h-screen w-full flex items-center justify-center overflow-hidden">
+            {/* --- MOBILE LAYOUT --- */}
+            <div className="flex md:hidden flex-col items-center w-full relative z-10 px-6 mt-16 pb-32">
+                <div className="relative w-70 h-140 flex items-center justify-center pointer-events-none mb-16">
+                    <Image
+                        src="/images/mockup.png"
+                        alt="Serein App"
+                        fill
+                        className="object-contain"
+                        priority
+                    />
+                </div>
+
+                <div className="flex flex-col gap-6 w-full pl-8">
+                    {features.map((feature, idx) => (
+                        <div
+                            key={`mobile-feat-${idx}`}
+                            className="mobile-feature-card w-full bg-white p-6 rounded-2xl text-left flex flex-col shadow-sm"
+                        >
+                            <div className="size-12 bg-coffee rounded-xl flex items-center justify-center shrink-0 mb-4">
+                                <feature.icon className="text-sand size-6" />
+                            </div>
+                            <h3 className="text-3xl text-coffee font-bebas">
+                                {feature.title}
+                            </h3>
+                            <p className="text-[#2C1810]/70 text-sm font-sans leading-relaxed mt-2">
+                                {feature.desc}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            {/* --- DESKTOP LAYOUT --- */}
+            <div ref={stickyRef} className="relative hidden md:flex h-screen w-full items-center justify-center overflow-hidden">
                 <div className="relative w-full max-w-7xl px-4 flex items-center justify-center h-full">
 
                     <div ref={cardsRef} className="absolute inset-0 z-20 pointer-events-none">
@@ -115,12 +158,12 @@ const AppShowcase = () => {
                             {features.slice(0, 2).map((feature, idx) => (
                                 <div
                                     key={idx}
-                                    className={cn("feature-card opacity-0 w-[280px] lg:w-[320px] min-h-[220px] bg-white p-4 lg:p-6 rounded-xl lg:rounded-2xl text-left flex flex-col")}
+                                    className="feature-card opacity-0 w-[280px] lg:w-[320px] min-h-[220px] bg-white p-4 lg:p-6 rounded-xl lg:rounded-2xl text-left flex flex-col"
                                 >
                                     <div className="size-12 bg-coffee rounded-xl flex items-center justify-center shrink-0">
                                         <feature.icon className="text-sand size-6" />
                                     </div>
-                                    <h3 className={cn("text-2xl text-coffee mt-6 font-bebas")}>
+                                    <h3 className="text-2xl text-coffee mt-6 font-bebas">
                                         {feature.title}
                                     </h3>
                                     <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
@@ -134,12 +177,12 @@ const AppShowcase = () => {
                             {features.slice(2, 4).map((feature, idx) => (
                                 <div
                                     key={idx + 2}
-                                    className={cn("feature-card opacity-0 w-[280px] lg:w-[320px] min-h-[220px] bg-white p-4 lg:p-6 rounded-xl lg:rounded-2xl text-left flex flex-col")}
+                                    className="feature-card opacity-0 w-[280px] lg:w-[320px] min-h-[220px] bg-white p-4 lg:p-6 rounded-xl lg:rounded-2xl text-left flex flex-col"
                                 >
                                     <div className="size-12 bg-coffee rounded-xl flex items-center justify-center shrink-0">
                                         <feature.icon className="text-sand size-6" />
                                     </div>
-                                    <h3 className={cn("text-2xl text-coffee mt-6 font-bebas")}>
+                                    <h3 className="text-2xl text-coffee mt-6 font-bebas">
                                         {feature.title}
                                     </h3>
                                     <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
@@ -150,7 +193,7 @@ const AppShowcase = () => {
                         </div>
                     </div>
 
-                    <div ref={phoneRef} className="relative z-10 w-70 h-140 md:w-[320px] md:h-160 flex items-center justify-center pointer-events-none">
+                    <div ref={phoneRef} className="relative z-10 w-[320px] h-160 flex items-center justify-center pointer-events-none">
                         <Image
                             src="/images/mockup.png"
                             alt="Serein App"
@@ -163,7 +206,7 @@ const AppShowcase = () => {
                 </div>
             </div>
 
-            <div className="h-[10vh] w-full pointer-events-none" />
+            <div className="hidden md:block h-[10vh] w-full pointer-events-none" />
         </section>
     );
 };

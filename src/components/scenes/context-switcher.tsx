@@ -30,7 +30,7 @@ const contexts = [
         id: "evening",
         title: "EVENING PROTOCOL",
         desc: "Wind down. Reflect on the data, reset the space for tomorrow.",
-        color: "#2C1810", // coffee
+        color: "#1a0f0a", // Matches Echoes bg perfectly
         textColor: "#e6dfd6",
         icon: Moon
     }
@@ -132,8 +132,8 @@ const ContextSwitcher = () => {
             <div className="relative z-30 w-full h-full flex flex-col md:flex-row items-center justify-center max-w-6xl mx-auto px-6 md:px-12 pt-20">
 
                 {/* Visual Graphic Left/Top */}
-                <div className="md:w-1/2 flex justify-center md:justify-end md:pr-24 mb-16 md:mb-0 pl-16 md:pl-0">
-                    <div className="relative w-48 h-48 md:w-64 md:h-64 rounded-full border border-black/10 flex items-center justify-center">
+                <div className="md:w-1/2 flex justify-center md:justify-end md:pr-24 mb-8 md:mb-0 pl-[24px] md:pl-0">
+                    <div className="relative w-40 h-40 md:w-64 md:h-64 rounded-full border border-black/10 flex items-center justify-center">
                         <div className="icon-ring absolute inset-0 rounded-full border-[3px] border-dashed border-black/20" style={{ transformOrigin: "center center" }}></div>
                         <div className="absolute w-full h-full animate-[spin_60s_linear_infinite]">
                             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-black/40 rounded-full blur-[1px]"></div>
@@ -159,12 +159,12 @@ const ContextSwitcher = () => {
                 </div>
 
                 {/* Text Content Right/Bottom */}
-                <div className="md:w-1/2 w-full pl-16 md:pl-24 text-left relative h-[200px] flex flex-col justify-center">
+                <div className="md:w-1/2 w-full pl-12 md:pl-24 text-left relative h-[250px] md:h-[200px] flex flex-col justify-center">
                     {contexts.map((ctx, i) => (
                         <div
                             key={ctx.id}
                             className={cn(
-                                `absolute left-16 md:left-24 right-0 flex flex-col context-content-${i}`,
+                                `absolute left-10 md:left-24 right-0 flex flex-col context-content-${i}`,
                                 i === 0 ? "opacity-100 relative left-0 md:left-0" : "opacity-0 z-0 pointer-events-none"
                             )}
                         >
