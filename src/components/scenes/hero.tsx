@@ -6,9 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Bebas_Neue, Space_Grotesk } from "next/font/google";
 import GridBackground from "@/components/layout/grid-background";
 
-const spaceGrotesk = Space_Grotesk({ subsets: ["latin"] });
-const bebas = Bebas_Neue({ weight: "400" });
-
 const COLORS = {
     coffee: "#4B3621",
     clay: "#8C6A5D",
@@ -48,15 +45,17 @@ const Hero = () => {
             const logo = logoRef.current;
             const tagline = taglineRef.current;
 
-            const hasAnimated = sessionStorage.getItem("serein-hero-animated");
+            const isFirstLoad = !sessionStorage.getItem("serein-hero-animated");
+            const loaderActive = !sessionStorage.getItem("serein-loaded");
 
-            if (hasAnimated === "true") {
+            if (!isFirstLoad) {
                 gsap.set(circleCards.slice(1), { scale: 0, opacity: 0 });
                 gsap.set(mainCard, { y: 0, x: 0, scale: 1.6, opacity: 1 });
                 gsap.set(".main-card-inner", { rotateY: 180 });
                 gsap.set(animationStage, { top: "35%" });
-                gsap.set(logo, { scale: 1, y: 0, opacity: 1, filter: "blur(0px)", transformOrigin: "center bottom" });
+                gsap.set(logo, { scale: 1, y: 0, opacity: 1, filter: "blur(0px)", visibility: "visible" });
                 gsap.set(tagline, { y: 0, opacity: 1 });
+                gsap.set(containerRef.current, { autoAlpha: 1 });
 
                 gsap.set(spreadCards, {
                     scale: 1.6,
@@ -83,13 +82,28 @@ const Hero = () => {
             gsap.set(circleCards, { scale: 0, opacity: 0 });
             gsap.set(spreadCards, { scale: 0, opacity: 0, x: 0 });
             gsap.set(logo, {
-                scale: 0.08,
+                scale: 0.1,
                 opacity: 0,
-                filter: "blur(10px)",
-                y: 100,
-                transformOrigin: "center bottom"
+                filter: "blur(20px)",
+                y: 50,
+                visibility: "visible"
             });
             gsap.set(tagline, { y: 20, opacity: 0 });
+            gsap.set(containerRef.current, { autoAlpha: 0 });
+
+            // WAIT FOR LOADER SYNC
+            const startDelay = loaderActive ? 4.8 : 0.5;
+
+            tl.to(containerRef.current, { autoAlpha: 1, duration: 0.1 }, startDelay);
+
+            tl.to(logo, {
+                opacity: 0.8,
+                filter: "blur(10px)",
+                y: 0,
+                scale: 0.15,
+                duration: 1.2,
+                ease: "power2.out"
+            }, startDelay);
 
             const sequenceIndices = [1, 2, 3, 4, 5, 6, 7, 0];
             const animationTargets = sequenceIndices.map(i => i === 0 ? mainCard : circleCards[i]);
@@ -100,13 +114,12 @@ const Hero = () => {
                 stagger: 0.1,
                 duration: 0.5,
                 ease: "back.out(1.2)"
-            });
+            }, "-=0.2");
 
             tl.to(logo, {
                 opacity: 1,
                 filter: "blur(0px)",
-                y: 0,
-                duration: 1.0,
+                duration: 1.2,
                 ease: "power2.out"
             }, "<");
 
@@ -168,7 +181,8 @@ const Hero = () => {
             tl.to(logo, {
                 scale: 1,
                 y: 0,
-                duration: 1.2,
+                filter: "blur(0px)",
+                duration: 1.5,
                 ease: "expo.inOut"
             }, "<");
 
@@ -185,7 +199,7 @@ const Hero = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative min-h-screen overflow-hidden flex flex-col items-center justify-end pb-8">
+        <section ref={containerRef} className="relative h-[calc(100dvh-64px)] overflow-hidden flex flex-col items-center justify-end">
 
             <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
                 <GridBackground />
@@ -209,7 +223,7 @@ const Hero = () => {
                                     <line x1="0" y1="50%" x2="100%" y2="50%" strokeWidth="0.5" />
                                     <circle cx="50%" cy="50%" r="20%" fill="none" strokeWidth="0.5" />
                                 </svg>
-                                <span className={`absolute top-1.5 right-1.5 text-[8px] text-[#F9F7F2] font-bold ${spaceGrotesk.className}`}>
+                                <span className="absolute top-1.5 right-1.5 text-[8px] text-[#F9F7F2] font-bold font-space">
                                     08
                                 </span>
                             </div>
@@ -218,10 +232,10 @@ const Hero = () => {
                                 style={{ transform: "rotateY(180deg)" }}
                             >
                                 <div className="flex justify-between items-start text-[#4B3621]">
-                                    <span className={`text-[8px] tracking-tight font-extrabold ${spaceGrotesk.className}`}>
+                                    <span className="text-[8px] tracking-tight font-extrabold space">
                                         FCS
                                     </span>
-                                    <span className={`text-[8px] tracking-tight font-extrabold ${spaceGrotesk.className}`}>
+                                    <span className="text-[8px] tracking-tight font-extrabold space">
                                         04
                                     </span>
                                 </div>
@@ -230,7 +244,7 @@ const Hero = () => {
                                         Focus
                                     </span>
                                     <div className="text-center pb-1">
-                                        <p className={`text-[6px] text-[#8C6A5D] uppercase tracking-widest leading-none ${bebas.className}`}>
+                                        <p className="text-[6px] text-[#8C6A5D] uppercase tracking-widest leading-none">
                                             Deep Work
                                         </p>
                                     </div>
@@ -257,7 +271,7 @@ const Hero = () => {
                                         <line x1="0" y1="50%" x2="100%" y2="50%" strokeWidth="0.5" />
                                         <circle cx="50%" cy="50%" r="20%" fill="none" strokeWidth="0.5" />
                                     </svg>
-                                    <span className={`absolute top-1.5 right-1.5 text-[8px] font-extrabold text-[#F9F7F2] ${spaceGrotesk.className}`}>
+                                    <span className="absolute top-1.5 right-1.5 text-[8px] font-extrabold text-[#F9F7F2]">
                                         {i < 10 ? `0${i}` : i}
                                     </span>
                                 </div>
@@ -281,17 +295,16 @@ const Hero = () => {
                                         <line x1="0" y1="50%" x2="100%" y2="50%" strokeWidth="0.5" />
                                         <circle cx="50%" cy="50%" r="20%" fill="none" strokeWidth="0.5" />
                                     </svg>
-                                    <div className="w-1.5 h-1.5 bg-[#F9F7F2] rounded-full" />
                                 </div>
                                 <div
                                     className="absolute inset-0 bg-[#F9F7F2] backface-hidden flex flex-col justify-between p-1.5"
                                     style={{ transform: "rotateY(180deg)" }}
                                 >
                                     <div className="flex justify-between items-start text-[#4B3621]">
-                                        <span className={`text-[8px] tracking-tight font-extrabold ${spaceGrotesk.className}`}>
+                                        <span className="text-[8px] tracking-tight font-extrabold">
                                             {card.code}
                                         </span>
-                                        <span className={`text-[8px] tracking-tight font-extrabold ${spaceGrotesk.className}`}>
+                                        <span className="text-[8px] tracking-tight font-extrabold">
                                             {card.number}
                                         </span>
                                     </div>
@@ -300,7 +313,7 @@ const Hero = () => {
                                             {card.label}
                                         </span>
                                         <div className="text-center pb-1">
-                                            <p className={`text-[6px] text-[#8C6A5D] uppercase tracking-widest leading-none ${bebas.className}`}>
+                                            <p className="text-[6px] text-[#8C6A5D] uppercase tracking-widest leading-none">
                                                 {card.footerText}
                                             </p>
                                         </div>
@@ -313,16 +326,16 @@ const Hero = () => {
                 </div>
             </div>
 
-            <div className="w-full text-center relative z-40 flex flex-col items-center justify-end gap-10">
-                <div className="hero-text-element overflow-hidden h-6">
+            <div className="w-full text-center relative z-40 flex flex-col items-center justify-end gap-14">
+                <div className="overflow-hidden h-6">
                     <p ref={taglineRef} className="font-sans text-[9px] md:text-xs tracking-[0.25em] text-(--coffee) opacity-0 uppercase font-medium">
                         The Journal for Minds that Wander
                     </p>
                 </div>
-                <div className="hero-text-element relative flex justify-center -mb-4">
+                <div className="relative flex justify-center">
                     <span
                         ref={logoRef}
-                        className={`text-[18vw] leading-[0.6] font-bold tracking-[-0.015em] text-(--coffee) select-none pointer-events-none origin-bottom ${bebas.className}`}
+                        className="text-[18vw] leading-[0.6] tracking-[-0.015em] text-(--coffee) select-none pointer-events-none origin-bottom font-bebas invisible"
                     >
                         SEREIN
                     </span>

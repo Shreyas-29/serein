@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useState, useEffect, useRef, useLayoutEffect } from "react";
-import { useRouter } from "next/navigation";
-import gsap from "gsap";
-import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { AnimatePresence, motion } from "framer-motion";
+import gsap from "gsap";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 const FlipLink = ({ href, label }: { href: string; label: string }) => {
     return (
@@ -29,9 +29,9 @@ const FlipLink = ({ href, label }: { href: string; label: string }) => {
 const Navbar = () => {
 
     const router = useRouter();
-    
+
     const navRef = useRef<HTMLElement>(null);
-    
+
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     useEffect(() => {
@@ -103,7 +103,7 @@ const Navbar = () => {
         <>
             <nav
                 ref={navRef}
-                className="fixed top-0 left-0 w-full z-100 px-8 md:px-12 py-4 flex justify-between items-center text-(--coffee) invisible"
+                className="relative w-full z-100 px-8 md:px-12 py-4 h-16 flex justify-between items-center text-(--coffee) invisible bg-transparent"
             >
                 <Link href="/" className="group z-101">
                     <span className="text-xl md:text-2xl tracking-wider font-bold font-bebas">
@@ -135,7 +135,7 @@ const Navbar = () => {
                 <Button
                     variant="liquid"
                     onClick={() => router.push('/journal')}
-                    className="z-101 h-8 px-4 text-[10px] uppercase tracking-[-0.01em] font-medium"
+                    className="z-101 h-8 px-4 text-[10px] uppercase tracking-[-0.01em] font-medium bg-[#E6DFD6]"
                 >
                     Begin Journey
                 </Button>

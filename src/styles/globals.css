@@ -2,7 +2,8 @@
 
 @theme {
     --font-serif: var(--font-heading);
-    --font-sans: var(--font-base);
+    --font-base: var(--font-base);
+    --font-space: var(--font-space);
     --color-sand: #F5EDE4;
     --color-cream: #FFF9F5;
     --color-coffee: #3E2723;

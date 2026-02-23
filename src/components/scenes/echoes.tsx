@@ -110,10 +110,8 @@ const Echoes = () => {
                     );
                 }
 
-                // Hold it there
                 tl.to({}, { duration: 0.3 });
 
-                // Fade out softly IF it's not the last quote
                 if (i < testimonials.length - 1) {
                     tl.to(el, {
                         opacity: 0,
@@ -139,8 +137,6 @@ const Echoes = () => {
                         }, "<+=0.1");
                     }
                 } else {
-                    // For the last quote, just add a dummy duration to the timeline 
-                    // so it stays on screen while the user finishes scrolling the section
                     tl.to({}, { duration: 1.2 });
                 }
             });
@@ -190,8 +186,8 @@ const Echoes = () => {
                 ))}
             </div>
 
-            <div className="absolute top-16 md:top-24 w-full text-center px-6 opacity-30">
-                <p className="text-[#e6dfd6] font-semibold uppercase tracking-wide text-xs">
+            <div className="absolute top-16 md:top-24 w-full text-center px-6">
+                <p className="text-sand/80 font-semibold uppercase tracking-wide text-xs">
                     Echoes
                 </p>
             </div>

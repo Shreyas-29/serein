@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { Bebas_Neue, Instrument_Serif, Inter } from "next/font/google";
+import { Bebas_Neue, Instrument_Serif, Inter, Space_Grotesk } from "next/font/google";
 
 export const fontHeading = Instrument_Serif({
   subsets: ["latin"],
@@ -16,6 +16,11 @@ export const bebas = Bebas_Neue({
 export const fontBase = Inter({
   subsets: ["latin"],
   variable: "--font-base",
+});
+
+export const space = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space",
 });
 
 export const general = localFont({
