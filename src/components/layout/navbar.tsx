@@ -6,12 +6,13 @@ import gsap from "gsap";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { NAV_LINKS } from "@/constants";
 
 const FlipLink = ({ href, label }: { href: string; label: string }) => {
     return (
         <a
             href={href}
-            className="relative block overflow-hidden whitespace-nowrap group sm:text-6xl md:text-8xl font-serif font-semibold uppercase tracking-tight leading-[0.85] text-(--coffee)"
+            className="relative block overflow-hidden whitespace-nowrap group sm:text-6xl md:text-8xl font-serif font-semibold uppercase tracking-tight leading-[0.85] text-coffee"
             style={{ lineHeight: 0.85 }}
         >
             <div className="relative transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
@@ -103,7 +104,7 @@ const Navbar = () => {
         <>
             <nav
                 ref={navRef}
-                className="relative w-full z-100 px-8 md:px-12 py-4 h-16 flex justify-between items-center text-(--coffee) invisible bg-transparent"
+                className="relative w-full z-100 px-8 md:px-12 py-4 h-16 flex justify-between items-center text-coffee invisible bg-transparent"
             >
                 <Link href="/" className="group z-101">
                     <span className="text-xl md:text-2xl tracking-wider font-bold font-bebas">
@@ -120,7 +121,7 @@ const Navbar = () => {
                         animate={isMenuOpen ? "open" : "closed"}
                         whileHover="hover"
                         variants={lineVariants}
-                        className="h-[1.5px] bg-(--coffee) group-hover:w-8! transition-all duration-300 origin-center"
+                        className="h-[1.5px] bg-coffee group-hover:w-8! transition-all duration-300 origin-center"
                     />
 
                     <motion.div
@@ -128,7 +129,7 @@ const Navbar = () => {
                         animate={isMenuOpen ? { width: 0, opacity: 0 } : "closed"}
                         whileHover="hover"
                         variants={lineVariants}
-                        className="h-[1.5px] bg-(--coffee) group-hover:w-8! transition-all duration-300 origin-center"
+                        className="h-[1.5px] bg-coffee group-hover:w-8! transition-all duration-300 origin-center"
                     />
                 </button>
 
@@ -148,17 +149,17 @@ const Navbar = () => {
                         initial="initial"
                         animate="animate"
                         exit="exit"
-                        className="fixed inset-0 z-90 bg-(--sand) flex flex-col items-center justify-center"
+                        className="fixed inset-0 z-90 bg-sand flex flex-col items-center justify-center"
                     >
                         <nav className="flex flex-col items-center gap-12 relative z-10 pt-20">
-                            {["Manifesto", "Method", "Journal", "Account"].map((item, i) => (
-                                <div key={item} className="overflow-hidden">
+                            {NAV_LINKS.map((item, i) => (
+                                <div key={item.label} className="overflow-hidden">
                                     <motion.div
                                         custom={i}
                                         variants={linkVariants}
                                         className="relative flex items-center justify-center"
                                     >
-                                        <FlipLink href={`#${item.toLowerCase()}`} label={item} />
+                                        <FlipLink href={item.href} label={item.label} />
                                     </motion.div>
                                 </div>
                             ))}

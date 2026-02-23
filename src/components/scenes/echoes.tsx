@@ -1,51 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { TESTIMONIALS as testimonials } from "@/constants";
+import { cn } from "@/lib/utils";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Bebas_Neue } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
-
-const testimonials = [
-    {
-        quote: [
-            "\"Serein completely removed friction.",
-            "I stopped fighting myself & started",
-            "moving with clarity every day.\""
-        ],
-        author: "ALEX M.",
-        role: "Software Engineer"
-    },
-    {
-        quote: [
-            "\"The environment design tools alone",
-            "changed everything. Now, the right",
-            "choices are finally the easiest ones.\""
-        ],
-        author: "SARAH J.",
-        role: "Product Designer"
-    },
-    {
-        quote: [
-            "\"No more stress or guilt",
-            "over broken daily streaks.",
-            "Just deep, focused motion.\""
-        ],
-        author: "DAVID L.",
-        role: "Technical Writer"
-    },
-    {
-        quote: [
-            "\"I finally understand how to stack",
-            "my habits seamlessly. It feels like my",
-            "day is running on autopilot now.\""
-        ],
-        author: "ELENA R.",
-        role: "Startup Founder"
-    }
-];
+import { useEffect, useRef } from "react";
 
 const Echoes = () => {
 
@@ -163,7 +122,7 @@ const Echoes = () => {
                             <div className="flex flex-col items-center w-full mb-8">
                                 {test.quote.map((line, lineIdx) => (
                                     <div key={lineIdx} className="overflow-hidden pb-1 md:pb-2 w-full text-center flex justify-center">
-                                        <p className="quote-line inline-block max-w-[90vw] md:max-w-4xl text-3xl md:text-5xl lg:text-5xl text-[#e6dfd6] leading-none px-4 md:px-0">
+                                        <p className="quote-line inline-block max-w-[90vw] md:max-w-4xl text-3xl md:text-5xl lg:text-5xl text-sand leading-none px-4 md:px-0">
                                             {line}
                                         </p>
                                     </div>

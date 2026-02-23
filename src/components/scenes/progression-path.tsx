@@ -3,16 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Bebas_Neue } from "next/font/google";
 import { cn } from "@/lib/utils";
-
-const bebas = Bebas_Neue({ weight: "400", subsets: ["latin"] });
-
-const progressionSteps = [
-    { label: "Phase I", title: "THE AWAKENING", desc: "Recognizing the noise. Choosing to step away from distraction and toward intention." },
-    { label: "Phase II", title: "THE ARCHITECTURE", desc: "Designing an environment where the right choices are effortless." },
-    { label: "Phase III", title: "THE MOMENTUM", desc: "Stacking habits to build a reliable, autonomous system of action." },
-];
+import { PROGRESSION_STEPS as progressionSteps } from "@/constants";
 
 const ProgressionPath = () => {
 
@@ -34,7 +26,7 @@ const ProgressionPath = () => {
                     ease: "none",
                     scrollTrigger: {
                         trigger: containerRef.current,
-                        start: "top bottom", // trigger when top of section hits bottom of screen
+                        start: "top bottom",
                         end: "bottom center",
                         scrub: true,
                     }
@@ -84,13 +76,11 @@ const ProgressionPath = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative w-full bg-(--sand) pt-12 pb-48 md:pt-24 md:pb-[30vh] z-20 overflow-hidden">
-            {/* Dashed background line */}
+        <section ref={containerRef} className="relative w-full bg-sand pt-12 pb-48 md:pt-24 md:pb-[30vh] z-20 overflow-hidden">
             <div className="absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-px border-l border-dashed border-(--brown)/40 pointer-events-none z-10"></div>
 
-            {/* Animated solid line */}
             <div
-                className="absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-(--coffee) pointer-events-none z-20"
+                className="absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-coffee pointer-events-none z-20"
                 ref={lineRef}
             />
 
@@ -102,23 +92,21 @@ const ProgressionPath = () => {
                             key={i}
                             className={cn(
                                 "flex items-center relative w-full",
-                                "justify-end", // Mobile defaults right content
+                                "justify-end",
                                 isLeft ? "md:justify-start" : "md:justify-end"
                             )}
                             ref={el => { if (el) stepsRef.current[i] = el; }}
                         >
-                            {/* The Node Dot */}
                             <div className={cn(
-                                "absolute w-10 h-10 md:w-12 md:h-12 rounded-full bg-(--sand) border-4 border-(--coffee) z-40 step-dot flex items-center justify-center",
-                                "left-[4px] md:left-auto", // Center the dot exactly on line
-                                isLeft ? "md:right-0 md:translate-x-1/2" : "md:left-0 md:-translate-x-1/2" // For desktop it lives on edge of the half container
+                                "absolute w-10 h-10 md:w-12 md:h-12 rounded-full bg-sand border-4 border-coffee z-40 step-dot flex items-center justify-center",
+                                "left-[4px] md:left-auto",
+                                isLeft ? "md:right-0 md:translate-x-1/2" : "md:left-0 md:-translate-x-1/2"
                             )}>
-                                <span className={cn("text-(--coffee) text-lg md:text-xl", bebas.className)}>
+                                <span className={cn("text-coffee text-lg md:text-xl font-bebas")}>
                                     0{i + 1}
                                 </span>
                             </div>
 
-                            {/* Text Content */}
                             <div className={cn(
                                 "step-content w-[calc(100%-48px)] md:w-1/2 max-w-xl",
                                 isLeft ? "md:pr-24 text-left md:text-right" : "md:pl-24 text-left"
@@ -134,12 +122,12 @@ const ProgressionPath = () => {
                                     {step.label}
                                 </span>
 
-                                <h3 className={cn("text-5xl md:text-7xl text-(--coffee) mb-6 leading-[0.85] uppercase tracking-tight", bebas.className)}>
+                                <h3 className={cn("text-5xl md:text-7xl text-coffee mb-6 leading-[0.85] uppercase tracking-tight font-bebas")}>
                                     {step.title}
                                 </h3>
 
                                 <p className={cn(
-                                    "text-(--coffee)/70 leading-relaxed font-sans text-[15px] md:text-lg max-w-sm",
+                                    "text-coffee/70 leading-relaxed font-sans text-[15px] md:text-lg max-w-sm",
                                     isLeft ? "md:text-right ml-auto" : "md:text-left"
                                 )}>
                                     {step.desc}

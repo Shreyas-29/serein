@@ -11,8 +11,8 @@ const GridBackground = () => {
                     className="absolute -translate-x-1/2 h-full flex gap-3 justify-center opacity-10"
                     style={{ left: `${pos}%` }}
                 >
-                    <div className="w-px h-full bg-(--coffee)"></div>
-                    <div className="w-px h-full bg-(--coffee)"></div>
+                    <div className="w-px h-full bg-coffee"></div>
+                    <div className="w-px h-full bg-coffee"></div>
                 </div>
             ))}
         </div>

@@ -1,29 +1,10 @@
 "use client";
 
+import { CONTEXTS as contexts } from "@/constants";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Moon, Sun } from "lucide-react";
 import { useEffect, useRef } from "react";
-
-const contexts = [
-    {
-        id: "morning",
-        title: "MORNING RITUAL",
-        desc: "High energy, low friction. Setup your environment for immediate action.",
-        color: "#e6dfd6",
-        textColor: "#2C1810",
-        icon: Sun
-    },
-    {
-        id: "evening",
-        title: "EVENING PROTOCOL",
-        desc: "Wind down. Reflect on the data, reset the space for tomorrow.",
-        color: "#1a0f0a",
-        textColor: "#e6dfd6",
-        icon: Moon
-    }
-];
 
 const ContextSwitcher = () => {
 
@@ -147,22 +128,22 @@ const ContextSwitcher = () => {
 
     return (
         <section ref={containerRef} className="relative h-screen w-full overflow-hidden z-30">
-            <div ref={bgRef} className="absolute inset-0 bg-(--sand) transition-colors duration-500"></div>
+            <div ref={bgRef} className="absolute inset-0 bg-sand transition-colors duration-500"></div>
 
             <div className="theme-dotted-line absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-px border-l border-dashed border-black/20 pointer-events-none z-10 transition-colors"></div>
 
             <div
                 ref={lineRef}
-                className="theme-solid-line absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-(--coffee) pointer-events-none z-20"
+                className="theme-solid-line absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-coffee pointer-events-none z-20"
             ></div>
 
             <div className="relative z-30 w-full h-full flex flex-col md:flex-row items-center justify-center max-w-6xl mx-auto px-6 md:px-12 pt-20">
 
                 <div className="md:w-1/2 flex justify-center md:justify-end md:pr-24 mb-8 md:mb-0 pl-[24px] md:pl-0">
                     <div className="relative w-40 h-40 md:w-64 md:h-64 rounded-full border border-black/10 flex items-center justify-center">
-                        <div className="icon-ring theme-ring absolute inset-0 rounded-full border-[3px] border-dashed border-[#2C1810]/30" style={{ transformOrigin: "center center" }}></div>
+                        <div className="icon-ring theme-ring absolute inset-0 rounded-full border-[3px] border-dashed border-coffee/30" style={{ transformOrigin: "center center" }}></div>
                         <div className="absolute w-full h-full animate-[spin_60s_linear_infinite]">
-                            <div className="theme-dot absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[#2C1810] rounded-full shadow-md"></div>
+                            <div className="theme-dot absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-coffee rounded-full shadow-md"></div>
                         </div>
                         <div className="relative overflow-hidden w-16 h-16 flex items-center justify-center">
                             {contexts.map((ctx, i) => {
@@ -193,11 +174,11 @@ const ContextSwitcher = () => {
                                 i === 0 ? "opacity-100 relative left-0 md:left-0" : "opacity-0 z-0 pointer-events-none"
                             )}
                         >
-                            <span className="text-xs md:text-sm font-bold tracking-[0.2em] mb-3 uppercase">
+                            <span className="text-xs md:text-sm font-bold tracking-[0.2em] uppercase">
                                 Environment Design
                             </span>
                             <h2 className={cn(
-                                "text-5xl md:text-7xl leading-[0.85] tracking-tight uppercase font-bebas",
+                                "text-5xl md:text-7xl leading-[0.85] tracking-tight uppercase font-bebas mt-3",
                                 i === 1 && "text-sand!"
                             )}>
                                 {ctx.title}

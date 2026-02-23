@@ -4,12 +4,13 @@ import { useEffect, useState, useRef } from "react";
 import gsap from "gsap";
 
 const PageLoader = () => {
-    const [isLoading, setIsLoading] = useState(true);
-    const [count, setCount] = useState(0);
 
     const containerRef = useRef<HTMLDivElement>(null);
     const progressBarRef = useRef<HTMLDivElement>(null);
     const brandRef = useRef<HTMLDivElement>(null);
+
+    const [count, setCount] = useState<number>(0);
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useEffect(() => {
         const hasLoaded = sessionStorage.getItem("serein-loaded");
@@ -66,17 +67,17 @@ const PageLoader = () => {
             <div className="w-full max-w-sm flex flex-col items-center">
 
                 <div ref={brandRef} className="mb-6">
-                    <span className="text-4xl md:text-6xl font-bebas tracking-[0.2em] text-[#e6dfd6]">
+                    <span className="text-4xl md:text-6xl font-bebas tracking-[0.2em] text-sand">
                         SEREIN
                     </span>
                 </div>
 
-                <div className="w-full h-px bg-[#e6dfd6]/10 relative overflow-hidden">
-                    <div ref={progressBarRef} className="absolute inset-y-0 left-0 bg-[#e6dfd6] w-0" />
+                <div className="w-full h-px bg-sand/10 relative overflow-hidden">
+                    <div ref={progressBarRef} className="absolute inset-y-0 left-0 bg-sand w-0" />
                 </div>
 
-                <div className="mt-4 w-full flex justify-end">
-                    <span className="text-4xl font-bebas text-[#e6dfd6]">
+                <div className="mt-4 w-full flex justify-center">
+                    <span className="text-4xl font-bebas text-sand">
                         {count.toString().padStart(2, '0')}
                     </span>
                 </div>

@@ -1,19 +1,18 @@
-import Navbar from "@/components/navbar";
-import SmoothScroll from "@/components/smooth-scroll";
-import PageLoader from "@/components/page-loader";
-import CustomCursor from "@/components/custom-cursor";
-import { bebas, fontBase, fontHeading, general, space } from "@/constants/fonts";
-import { constructMetadata } from "@/lib/metadata";
-import { cn } from "@/lib/utils";
+import CustomCursor from "@/components/common/custom-cursor";
+import PageLoader from "@/components/common/page-loader";
+import Navbar from "@/components/layout/navbar";
+import SmoothScroll from "@/components/layout/smooth-scroll";
+import { bebas, fontBase, fontHeading, general, space } from "@/constants";
+import { cn, constructMetadata } from "@/lib";
 import "@/styles/globals.css";
 
 export const metadata = constructMetadata();
 
-export default function RootLayout({
+const RootLayout = ({
     children,
 }: Readonly<{
     children: React.ReactNode;
-}>) {
+}>) => {
     return (
         <html lang="en" suppressHydrationWarning>
             <body className={cn(
@@ -33,3 +32,5 @@ export default function RootLayout({
         </html>
     );
 };
+
+export default RootLayout;

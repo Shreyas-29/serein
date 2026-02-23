@@ -15,8 +15,8 @@ const buttonVariants = cva(
         outline: "bg-transparent text-foreground border border-border hover:bg-muted",
         secondary: "bg-secondary text-foreground border border-border hover:bg-accent",
         ghost: "bg-transparent text-foreground hover:bg-muted",
-        white: "bg-white text-[var(--coffee)] hover:bg-[var(--coffee)] hover:text-[var(--sand)]",
-        liquid: "relative bg-transparent text-(--coffee) border border-[#2f2303] hover:text-(--sand) transition-colors isolate",
+        white: "bg-white text-[varcoffee] hover:bg-[varcoffee] hover:text-[varsand]",
+        liquid: "relative bg-transparent text-coffee border border-[#2f2303] hover:text-sand transition-colors isolate",
       },
       size: {
         default: "h-9 px-4",

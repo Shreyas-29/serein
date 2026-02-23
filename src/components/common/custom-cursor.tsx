@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 const CustomCursor = () => {
+
     const cursorRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {

@@ -1,22 +1,10 @@
 "use client";
 
 import GridBackground from "@/components/layout/grid-background";
+import { ARCHETYPES, HERO_COLORS } from "@/constants";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef } from "react";
-
-const COLORS = {
-    coffee: "#4B3621",
-    clay: "#8C6A5D",
-    sand: "#D2C3B3",
-};
-
-const ARCHETYPES = [
-    { id: "clarity", label: "CLARITY", code: "CLR", number: "07", footerText: "MORNING PAGES", backColor: COLORS.clay },
-    { id: "peace", label: "PEACE", code: "PCE", number: "10", footerText: "MEDITATION", backColor: COLORS.coffee },
-    { id: "flow", label: "FLOW", code: "FLW", number: "90", footerText: "ULTRADIAN RHYTHM", backColor: COLORS.sand },
-    { id: "growth", label: "GROWTH", code: "GRW", number: "01", footerText: "COMPOUNDING", backColor: COLORS.clay },
-];
 
 const Hero = () => {
 
@@ -90,8 +78,6 @@ const Hero = () => {
             gsap.set(tagline, { y: 20, opacity: 0 });
             gsap.set(containerRef.current, { autoAlpha: 0 });
 
-            // WAIT FOR LOADER SYNC
-            // This controls how long the hero waits before starting            // Super tight sync: Start cards while loader is still active
             const startDelay = loaderActive ? 1.8 : 0.5;
 
             tl.to(containerRef.current, { autoAlpha: 1, duration: 0.1 }, startDelay);
@@ -255,7 +241,7 @@ const Hero = () => {
 
                     {[1, 2, 3, 4, 5, 6, 7].map((i) => {
                         const angle = i * 45;
-                        const colorSeq = [COLORS.coffee, COLORS.clay, COLORS.sand];
+                        const colorSeq = [HERO_COLORS.coffee, HERO_COLORS.clay, HERO_COLORS.sand];
                         const bg = colorSeq[i % 3];
                         const lineColor = "#F9F7F2";
 
@@ -328,14 +314,14 @@ const Hero = () => {
 
             <div className="w-full text-center relative z-40 flex flex-col items-center justify-end gap-14">
                 <div className="overflow-hidden h-6">
-                    <p ref={taglineRef} className="font-sans text-[9px] md:text-xs tracking-[0.25em] text-(--coffee) opacity-0 uppercase font-medium">
+                    <p ref={taglineRef} className="font-sans text-[9px] md:text-xs tracking-[0.25em] text-coffee opacity-0 uppercase font-medium">
                         The Journal for Minds that Wander
                     </p>
                 </div>
                 <div className="relative flex justify-center">
                     <span
                         ref={logoRef}
-                        className="text-[18vw] leading-[0.6] tracking-[-0.015em] text-(--coffee) select-none pointer-events-none origin-bottom font-bebas invisible"
+                        className="text-[18vw] leading-[0.6] tracking-[-0.015em] text-coffee select-none pointer-events-none origin-bottom font-bebas invisible"
                     >
                         SEREIN
                     </span>

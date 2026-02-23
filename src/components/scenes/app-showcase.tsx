@@ -1,20 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Button } from "@/components/ui/button";
+import { SHOWCASE_FEATURES as features } from "@/constants";
+import { cn } from "@/lib/utils";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Bebas_Neue } from "next/font/google";
-import { Fingerprint, LayoutGrid, Blocks, Activity } from "lucide-react";
 import Image from "next/image";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-
-const features = [
-    { title: "Identity Based", desc: "Track who you're becoming, not just what you do. Shift metrics from output to outcome.", icon: Fingerprint },
-    { title: "Environment", desc: "Design your space. Make the right choice easy with tools to optimize your surroundings.", icon: LayoutGrid },
-    { title: "Habit Stacking", desc: "Chain habits together. Build unbreakable momentum without relying on willpower.", icon: Blocks },
-    { title: "Reflection", desc: "Review your data. Iterate your system. Continuous improvement, visualized.", icon: Activity },
-];
+import { useEffect, useRef } from "react";
 
 const AppShowcase = () => {
 
@@ -28,7 +20,6 @@ const AppShowcase = () => {
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
-            // Desktop Pinning & Animation
             const mm = gsap.matchMedia();
 
             mm.add("(min-width: 768px)", () => {
@@ -60,7 +51,6 @@ const AppShowcase = () => {
                 tl.to({}, { duration: 0.5 });
             });
 
-            // Mobile Fade-in for cards
             mm.add("(max-width: 767px)", () => {
                 const mobileCards = gsap.utils.toArray(".mobile-feature-card") as HTMLElement[];
                 mobileCards.forEach((card) => {
@@ -87,18 +77,18 @@ const AppShowcase = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative bg-(--sand) pt-0 pb-0 z-60 overflow-hidden">
+        <section ref={containerRef} className="relative bg-sand pt-0 pb-0 z-60 overflow-hidden">
             <div className="absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-px border-l border-dashed border-(--brown)/40 pointer-events-none z-0"></div>
 
             <div
-                className="absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-(--coffee) pointer-events-none z-0"
+                className="absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-coffee pointer-events-none z-0"
                 ref={lineRef}
             />
 
             <div className="relative z-10 max-w-4xl mx-auto px-4 text-center mt-24">
-                <div className="bg-(--sand) inline-block px-4 py-8 md:px-12">
+                <div className="bg-sand inline-block px-4 py-8 md:px-12">
                     <h2 className={cn(
-                        "text-coffee text-4xl md:text-7xl tracking-tight leading-[0.9] font-bebas!",
+                        "text-coffee text-4xl md:text-7xl tracking-tight leading-[0.9] font-bebas",
                     )}>
                         YOUR SYSTEM, ANYWHERE
                     </h2>
@@ -117,7 +107,6 @@ const AppShowcase = () => {
                 </div>
             </div>
 
-            {/* --- MOBILE LAYOUT --- */}
             <div className="flex md:hidden flex-col items-center w-full relative z-10 px-6 mt-16 pb-32">
                 <div className="relative w-70 h-140 flex items-center justify-center pointer-events-none mb-16">
                     <Image
@@ -141,7 +130,7 @@ const AppShowcase = () => {
                             <h3 className="text-3xl text-coffee font-bebas">
                                 {feature.title}
                             </h3>
-                            <p className="text-[#2C1810]/70 text-sm font-sans leading-relaxed mt-2">
+                            <p className="text-coffee/70 text-sm font-sans leading-relaxed mt-2">
                                 {feature.desc}
                             </p>
                         </div>
@@ -149,7 +138,6 @@ const AppShowcase = () => {
                 </div>
             </div>
 
-            {/* --- DESKTOP LAYOUT --- */}
             <div ref={stickyRef} className="relative hidden md:flex h-screen w-full items-center justify-center overflow-hidden">
                 <div className="relative w-full max-w-7xl px-4 flex items-center justify-center h-full">
 
@@ -166,7 +154,7 @@ const AppShowcase = () => {
                                     <h3 className="text-2xl text-coffee mt-6 font-bebas">
                                         {feature.title}
                                     </h3>
-                                    <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
+                                    <p className="text-coffee/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
                                         {feature.desc}
                                     </p>
                                 </div>
@@ -185,7 +173,7 @@ const AppShowcase = () => {
                                     <h3 className="text-2xl text-coffee mt-6 font-bebas">
                                         {feature.title}
                                     </h3>
-                                    <p className="text-[#2C1810]/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
+                                    <p className="text-coffee/60 text-xs md:text-sm font-sans leading-relaxed mt-2 grow">
                                         {feature.desc}
                                     </p>
                                 </div>
