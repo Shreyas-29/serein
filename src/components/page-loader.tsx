@@ -8,7 +8,6 @@ const PageLoader = () => {
     const [count, setCount] = useState(0);
 
     const containerRef = useRef<HTMLDivElement>(null);
-    const fullPanelRef = useRef<HTMLDivElement>(null);
     const progressBarRef = useRef<HTMLDivElement>(null);
     const brandRef = useRef<HTMLDivElement>(null);
 
@@ -23,38 +22,33 @@ const PageLoader = () => {
             const tl = gsap.timeline({
                 onComplete: () => {
                     sessionStorage.setItem("serein-loaded", "true");
-                    gsap.to(fullPanelRef.current, {
+                    gsap.to(containerRef.current, {
                         yPercent: -100,
-                        duration: 1.2,
-                        ease: "expo.inOut",
+                        duration: 0.8,
+                        ease: "power4.inOut",
                         onComplete: () => setIsLoading(false)
                     });
                 }
             });
 
-            // 1. Integer Counter 
             const countObj = { value: 0 };
             tl.to(countObj, {
                 value: 100,
-                duration: 3,
+                duration: 2.5,
                 ease: "expo.inOut",
-                onUpdate: () => {
-                    setCount(Math.floor(countObj.value));
-                }
+                onUpdate: () => setCount(Math.floor(countObj.value))
             }, 0);
 
-            // 2. Progress Bar
             tl.to(progressBarRef.current, {
                 width: "100%",
-                duration: 3,
+                duration: 2.5,
                 ease: "expo.inOut"
             }, 0);
 
-            // 3. Brand Text Entrance
             tl.fromTo(brandRef.current,
-                { opacity: 0, y: 20 },
+                { opacity: 0, y: 10 },
                 { opacity: 1, y: 0, duration: 1, ease: "power2.out" },
-                0.5
+                0.3
             );
 
         }, containerRef);
@@ -65,28 +59,28 @@ const PageLoader = () => {
     if (!isLoading) return null;
 
     return (
-        <div ref={containerRef} className="fixed inset-0 z-[1000] pointer-events-none">
-            <div ref={fullPanelRef} className="absolute inset-0 bg-[#1a0f0a] pointer-events-auto flex items-center justify-center">
+        <div
+            ref={containerRef}
+            className="fixed inset-0 z-1000 bg-[#1a0f0a] pointer-events-none flex items-center justify-center"
+        >
+            <div className="w-full max-w-sm flex flex-col items-center">
 
-                <div className="relative w-full h-full flex flex-col items-center justify-center px-12">
-
-                    <div ref={brandRef} className="mb-12">
-                        <span className="text-5xl md:text-8xl font-bebas tracking-[0.3em] text-[#e6dfd6]">
-                            SEREIN
-                        </span>
-                    </div>
-
-                    <div className="w-full max-w-md h-[1px] bg-[#e6dfd6]/10 relative">
-                        <div ref={progressBarRef} className="absolute inset-y-0 left-0 bg-[#e6dfd6] w-0" />
-                    </div>
-
-                    <div className="absolute bottom-12 right-12 text-right">
-                        <span className="text-8xl md:text-9xl font-bebas text-[#e6dfd6] leading-none">
-                            {count.toString().padStart(2, '0')}
-                        </span>
-                    </div>
-
+                <div ref={brandRef} className="mb-6">
+                    <span className="text-4xl md:text-6xl font-bebas tracking-[0.2em] text-[#e6dfd6]">
+                        SEREIN
+                    </span>
                 </div>
+
+                <div className="w-full h-px bg-[#e6dfd6]/10 relative overflow-hidden">
+                    <div ref={progressBarRef} className="absolute inset-y-0 left-0 bg-[#e6dfd6] w-0" />
+                </div>
+
+                <div className="mt-4 w-full flex justify-end">
+                    <span className="text-4xl font-bebas text-[#e6dfd6]">
+                        {count.toString().padStart(2, '0')}
+                    </span>
+                </div>
+
             </div>
         </div>
     );

@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import GridBackground from "@/components/layout/grid-background";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Bebas_Neue, Space_Grotesk } from "next/font/google";
-import GridBackground from "@/components/layout/grid-background";
+import { useEffect, useRef } from "react";
 
 const COLORS = {
     coffee: "#4B3621",
     clay: "#8C6A5D",
-    sand: "#B89880",
+    sand: "#D2C3B3",
 };
 
 const ARCHETYPES = [
@@ -92,8 +91,8 @@ const Hero = () => {
             gsap.set(containerRef.current, { autoAlpha: 0 });
 
             // WAIT FOR LOADER SYNC
-            // This controls how long the hero waits before starting its card animation.
-            const startDelay = loaderActive ? 3.8 : 0.5;
+            // This controls how long the hero waits before starting            // Super tight sync: Start cards while loader is still active
+            const startDelay = loaderActive ? 1.8 : 0.5;
 
             tl.to(containerRef.current, { autoAlpha: 1, duration: 0.1 }, startDelay);
 
