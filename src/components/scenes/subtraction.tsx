@@ -75,7 +75,7 @@ const Subtraction = () => {
             ></div>
 
             <div className="text-center w-full px-6 pt-16 md:pt-20 mt-safe relative z-40">
-                <span className="text-[#8C6A5D] bg-sand px-6 py-2 font-semibold uppercase tracking-[0.2em] text-xs md:text-sm inline-block shadow-[0_0_20px_20px_#e6dfd6]">
+                <span className="text-[#8C6A5D] bg-sand px-6 py-2 font-semibold uppercase tracking-[0.2em] text-xs md:text-sm inline-block">
                     What We Left Behind
                 </span>
             </div>
@@ -89,7 +89,7 @@ const Subtraction = () => {
                                 ref={(el) => {
                                     wordsRef.current[index] = el;
                                 }}
-                                className="text-[3.5rem] md:text-7xl lg:text-8xl xl:text-9xl text-coffee bg-sand font-bebas tracking-tight uppercase transition-all inline-block px-4 md:px-8 py-2 md:py-0 leading-none shadow-[0_0_15px_15px_#e6dfd6]"
+                                className="text-[3.5rem] md:text-7xl lg:text-8xl xl:text-9xl text-coffee bg-sand font-bebas tracking-tight uppercase transition-all inline-block px-4 md:px-8 py-2 md:py-0 leading-none"
                             >
                                 {word}
                             </h2>

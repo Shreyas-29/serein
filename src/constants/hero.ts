@@ -1,7 +1,7 @@
 export const HERO_COLORS = {
     coffee: "#4B3621",
     clay: "#8C6A5D",
-    sand: "#D2C3B3",
+    sand: "#C3B2A7",
 };
 
 export const ARCHETYPES = [

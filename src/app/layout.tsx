@@ -24,7 +24,7 @@ const RootLayout = ({
                 space.variable,
             )}>
                 <PageLoader />
-                <CustomCursor />
+                {/* <CustomCursor /> */}
                 <Navbar />
                 <SmoothScroll />
                 {children}

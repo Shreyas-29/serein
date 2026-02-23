@@ -11,13 +11,18 @@ const PageLoader = () => {
 
     const [count, setCount] = useState<number>(0);
     const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [mounted, setMounted] = useState<boolean>(false);
 
     useEffect(() => {
+        setMounted(true);
         const hasLoaded = sessionStorage.getItem("serein-loaded");
         if (hasLoaded) {
             setIsLoading(false);
-            return;
         }
+    }, []);
+
+    useEffect(() => {
+        if (!mounted || !isLoading) return;
 
         const ctx = gsap.context(() => {
             const tl = gsap.timeline({
@@ -55,14 +60,14 @@ const PageLoader = () => {
         }, containerRef);
 
         return () => ctx.revert();
-    }, []);
+    }, [mounted, isLoading]);
 
-    if (!isLoading) return null;
+    if (!mounted || !isLoading) return null;
 
     return (
         <div
             ref={containerRef}
-            className="fixed inset-0 z-1000 bg-[#1a0f0a] pointer-events-none flex items-center justify-center"
+            className="fixed inset-0 z-1000 bg-coffee-dark pointer-events-none flex items-center justify-center"
         >
             <div className="w-full max-w-sm flex flex-col items-center">
 

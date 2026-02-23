@@ -43,12 +43,11 @@ const ZenithFooter = () => {
     }, []);
 
     return (
-        <footer ref={containerRef} className="relative w-full bg-coffee text-sand flex flex-col items-center justify-end overflow-hidden pt-48 pb-16 z-50 min-h-[60vh] -mt-[20vh]">
-
+        <footer ref={containerRef} className="relative w-full bg-coffee-dark text-sand flex flex-col items-center justify-end overflow-hidden pt-48 pb-16 z-50 min-h-[60vh] -mt-[20vh]">
             <div className="flex flex-col items-center justify-center w-full grow max-w-7xl mx-auto px-6 z-10">
                 <h1
                     ref={titleRef}
-                    style={{ color: '#e6dfd6' }}
+                    style={{ color: 'var(--sand)' }}
                     className="text-[15vw] leading-[0.85] tracking-tight uppercase whitespace-nowrap opacity-0"
                 >
                     JOIN THE QUIET
@@ -62,7 +61,7 @@ const ZenithFooter = () => {
                         One minimalist essay on focus every Sunday. No spam, just signal.
                     </p>
 
-                    <form className="relative w-full max-w-md flex items-center border-b border-sand/20 pb-2 transition-colors hover:border-sand/60 focus-within:border-sand mt-6">
+                    <form className="relative w-full max-w-md flex items-center border-b border-sand/20 pb-2 transition-colors hover:border-sand/60 focus-within:border-sand mt-10">
                         <input
                             type="email"
                             required
@@ -95,7 +94,6 @@ const ZenithFooter = () => {
                     </a>
                 </div>
             </div>
-
         </footer>
     );
 };

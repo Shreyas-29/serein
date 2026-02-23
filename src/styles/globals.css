@@ -4,9 +4,11 @@
     --font-serif: var(--font-heading);
     --font-base: var(--font-base);
     --font-space: var(--font-space);
-    --color-sand: #F5EDE4;
+    /* --color-sand: #F5EDE4; */
+    --color-sand: #E6DFD6;
     --color-cream: #FFF9F5;
     --color-coffee: #3E2723;
+    --color-coffee-dark: #1a0f0a;
     --color-brown: #8B6F47;
     --color-gold: #D4A574;
     --color-sage: #9CAF88;
@@ -18,9 +20,10 @@
 }
 
 :root {
-    --sand: #e6dfd6;
+    --sand: #E6DFD6;
     --cream: #FFF9F5;
     --coffee: #2C1810;
+    --coffee-dark: #1a0f0a;
     --brown: #8B6F47;
     --gold: #D4A574;
     --sage: #9CAF88;

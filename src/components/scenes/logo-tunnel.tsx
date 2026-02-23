@@ -107,7 +107,7 @@ const LogoTunnel = () => {
                 </div>
                 <div
                     ref={darkSectionRef}
-                    className="absolute inset-0 z-40 bg-coffee flex items-center justify-center opacity-0 pointer-events-none"
+                    className="absolute inset-0 z-40 bg-coffee-dark flex items-center justify-center opacity-0 pointer-events-none"
                 >
                     <div className="max-w-4xl px-8 text-center">
                         <p

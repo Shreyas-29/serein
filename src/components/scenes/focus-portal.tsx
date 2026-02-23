@@ -94,7 +94,7 @@ const FocusPortal = () => {
                 }, "morph");
 
                 tl.to(portalRef.current, {
-                    backgroundColor: "#e6dfd6",
+                    backgroundColor: "var(--sand)",
                     duration: 1,
                     ease: "power2.inOut"
                 }, "morph");
@@ -192,7 +192,7 @@ const FocusPortal = () => {
         <section ref={containerRef} className="relative h-screen z-50 -mt-[100vh]">
             <div
                 ref={portalRef}
-                className="absolute inset-0 bg-coffee flex flex-col items-center justify-center pt-24 md:pt-0 overflow-hidden"
+                className="absolute inset-0 bg-coffee-dark flex flex-col items-center justify-center pt-24 md:pt-0 overflow-hidden"
                 style={{ clipPath: "inset(100% 40% 0% 40%)" }}
             >
                 <div ref={textRef} className="text-center max-w-5xl px-4 relative z-10">
@@ -212,7 +212,7 @@ const FocusPortal = () => {
 
                 <div
                     ref={dotRef}
-                    className="absolute w-8 h-8 bg-coffee z-20 opacity-0"
+                    className="absolute w-8 h-8 bg-coffee-dark z-20 opacity-0"
                     style={{
                         left: "50%",
                         top: "50%",
