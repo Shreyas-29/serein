@@ -5,59 +5,52 @@ import gsap from "gsap";
 
 const CustomCursor = () => {
     const cursorRef = useRef<HTMLDivElement>(null);
-    const cursorOuterRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         const cursor = cursorRef.current;
         if (!cursor) return;
 
-        gsap.set(cursor, { xPercent: -50, yPercent: -50 });
+        gsap.set(cursor, { xPercent: -50, yPercent: -50, scale: 1 });
 
-        const pos = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
-        const mouse = { x: pos.x, y: pos.y };
-        const speed = 0.15;
-
-        const xSet = gsap.quickSetter(cursor, "x", "px");
-        const ySet = gsap.quickSetter(cursor, "y", "px");
-        const rSet = gsap.quickSetter(cursor, "rotate", "deg");
-        const sxSet = gsap.quickSetter(cursor, "scaleX");
-        const sySet = gsap.quickSetter(cursor, "scaleY");
+        const xTo = gsap.quickTo(cursor, "x", { duration: 0.2, ease: "power3" });
+        const yTo = gsap.quickTo(cursor, "y", { duration: 0.2, ease: "power3" });
 
         const handleMouseMove = (e: MouseEvent) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
+            xTo(e.clientX);
+            yTo(e.clientY);
         };
 
+        const handleMouseDown = () => gsap.to(cursor, { scale: 0.8, duration: 0.2 });
+        const handleMouseUp = () => gsap.to(cursor, { scale: 1, duration: 0.2 });
+
+        const handleMouseEnterLink = () => gsap.to(cursor, { scale: 2.5, duration: 0.3, ease: "power2.out" });
+        const handleMouseLeaveLink = () => gsap.to(cursor, { scale: 1, duration: 0.3, ease: "power2.out" });
+
         window.addEventListener("mousemove", handleMouseMove);
+        window.addEventListener("mousedown", handleMouseDown);
+        window.addEventListener("mouseup", handleMouseUp);
 
-        gsap.ticker.add(() => {
-            const dt = 1.0 - Math.pow(1.0 - speed, gsap.ticker.deltaRatio());
-
-            pos.x += (mouse.x - pos.x) * dt;
-            pos.y += (mouse.y - pos.y) * dt;
-
-            xSet(pos.x);
-            ySet(pos.y);
-
-            const dx = mouse.x - pos.x;
-            const dy = mouse.y - pos.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-            const angle = Math.atan2(dy, dx) * (180 / Math.PI);
-
-            const stretch = Math.min(distance / 50, 1.5);
-
-            rSet(angle);
-            sxSet(1 + stretch);
-            sySet(1 - stretch * 0.3);
+        const links = document.querySelectorAll("a, button");
+        links.forEach(link => {
+            link.addEventListener("mouseenter", handleMouseEnterLink);
+            link.addEventListener("mouseleave", handleMouseLeaveLink);
         });
 
-        return () => window.removeEventListener("mousemove", handleMouseMove);
+        return () => {
+            window.removeEventListener("mousemove", handleMouseMove);
+            window.removeEventListener("mousedown", handleMouseDown);
+            window.removeEventListener("mouseup", handleMouseUp);
+            links.forEach(link => {
+                link.removeEventListener("mouseenter", handleMouseEnterLink);
+                link.removeEventListener("mouseleave", handleMouseLeaveLink);
+            });
+        };
     }, []);
 
     return (
         <div
             ref={cursorRef}
-            className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full z-[1000] pointer-events-none mix-blend-difference"
+            className="fixed top-0 left-0 w-4 h-4 bg-white rounded-full z-1000 pointer-events-none mix-blend-difference"
         />
     );
 };

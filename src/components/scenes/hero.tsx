@@ -92,7 +92,8 @@ const Hero = () => {
             gsap.set(containerRef.current, { autoAlpha: 0 });
 
             // WAIT FOR LOADER SYNC
-            const startDelay = loaderActive ? 4.8 : 0.5;
+            // This controls how long the hero waits before starting its card animation.
+            const startDelay = loaderActive ? 3.8 : 0.5;
 
             tl.to(containerRef.current, { autoAlpha: 1, duration: 0.1 }, startDelay);
 

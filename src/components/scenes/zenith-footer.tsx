@@ -49,7 +49,8 @@ const ZenithFooter = () => {
             <div className="flex flex-col items-center justify-center w-full grow max-w-7xl mx-auto px-6 z-10">
                 <h1
                     ref={titleRef}
-                    className="text-[15vw] leading-[0.85] tracking-tight uppercase whitespace-nowrap opacity-0 text-sand"
+                    style={{ color: '#e6dfd6' }}
+                    className="text-[15vw] leading-[0.85] tracking-tight uppercase whitespace-nowrap opacity-0"
                 >
                     JOIN THE QUIET
                 </h1>
