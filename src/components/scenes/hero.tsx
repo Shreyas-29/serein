@@ -15,169 +15,186 @@ const Hero = () => {
     const logoRef = useRef<HTMLHeadingElement>(null);
     const taglineRef = useRef<HTMLParagraphElement>(null);
 
-    const circleRadius = "-180px";
 
     useEffect(() => {
         gsap.registerPlugin(ScrollTrigger);
 
         const ctx = gsap.context(() => {
-            const tl = gsap.timeline({
-                defaults: { ease: "power3.inOut" }
-            });
+            const mm = gsap.matchMedia();
 
-            const circleCards = gsap.utils.toArray(".circle-card") as HTMLDivElement[];
-            const mainCard = centerCardRef.current;
-            const spreadCards = spreadCardsRef.current;
-            const animationStage = animationStageRef.current;
-            const logo = logoRef.current;
-            const tagline = taglineRef.current;
+            mm.add({
+                isMobile: "(max-width: 767px)",
+                isDesktop: "(min-width: 768px)"
+            }, (context) => {
+                const { isMobile } = context.conditions as { isMobile: boolean };
 
-            const isFirstLoad = !sessionStorage.getItem("serein-hero-animated");
-            const loaderActive = !sessionStorage.getItem("serein-loaded");
+                const responsiveCircleRadius = isMobile ? -140 : -180;
+                const responsiveScale = isMobile ? 1.25 : 1.6;
+                const responsiveGap = isMobile ? 0.32 : 0.20;
 
-            if (!isFirstLoad) {
-                gsap.set(circleCards.slice(1), { scale: 0, opacity: 0 });
-                gsap.set(mainCard, { y: 0, x: 0, scale: 1.6, opacity: 1 });
-                gsap.set(".main-card-inner", { rotateY: 180 });
-                gsap.set(animationStage, { top: "35%" });
-                gsap.set(logo, { scale: 1, y: 0, opacity: 1, filter: "blur(0px)", visibility: "visible" });
-                gsap.set(tagline, { y: 0, opacity: 1 });
-                gsap.set(containerRef.current, { autoAlpha: 1 });
-
-                gsap.set(spreadCards, {
-                    scale: 1.6,
-                    opacity: 1,
-                    x: (i) => {
-                        const screenW = window.innerWidth;
-                        const gap = screenW * 0.20;
-                        if (i === 1) return -gap;
-                        if (i === 0) return -gap * 2;
-                        if (i === 2) return gap;
-                        if (i === 3) return gap * 2;
-                        return 0;
-                    }
+                const tl = gsap.timeline({
+                    defaults: { ease: "power3.inOut" }
                 });
 
-                const spreadInner = spreadCards.map(el => el?.querySelector(".spread-card-inner")).filter(Boolean);
-                gsap.set(spreadInner, { rotateY: 180 });
+                const circleCards = gsap.utils.toArray(".circle-card") as HTMLDivElement[];
+                const mainCard = centerCardRef.current;
+                const spreadCards = spreadCardsRef.current;
+                const animationStage = animationStageRef.current;
+                const logo = logoRef.current;
+                const tagline = taglineRef.current;
 
-                return;
-            }
+                const isFirstLoad = !sessionStorage.getItem("serein-hero-animated");
+                const loaderActive = !sessionStorage.getItem("serein-loaded");
 
-            sessionStorage.setItem("serein-hero-animated", "true");
+                // Set responsive radius via CSS variable
+                gsap.set(containerRef.current, {
+                    "--radius": isMobile ? "-140px" : "-180px"
+                } as any);
 
-            gsap.set(circleCards, { scale: 0, opacity: 0 });
-            gsap.set(spreadCards, { scale: 0, opacity: 0, x: 0 });
-            gsap.set(logo, {
-                scale: 0.1,
-                opacity: 0,
-                filter: "blur(20px)",
-                y: 50,
-                visibility: "visible"
+                if (!isFirstLoad) {
+                    gsap.set(circleCards.slice(1), { scale: 0, opacity: 0 });
+                    gsap.set(mainCard, { y: 0, x: 0, scale: responsiveScale, opacity: 1 });
+                    gsap.set(".main-card-inner", { rotateY: 180 });
+                    gsap.set(animationStage, { top: "35%" });
+                    gsap.set(logo, { scale: 1, y: 0, opacity: 1, filter: "blur(0px)", visibility: "visible" });
+                    gsap.set(tagline, { y: 0, opacity: 1 });
+                    gsap.set(containerRef.current, { autoAlpha: 1 });
+
+                    gsap.set(spreadCards, {
+                        scale: responsiveScale,
+                        opacity: (i) => isMobile && (i === 0 || i === 3) ? 0 : 1,
+                        x: (i) => {
+                            const screenW = window.innerWidth;
+                            const gap = screenW * responsiveGap;
+                            if (i === 1) return -gap;
+                            if (i === 0) return isMobile ? 0 : -gap * 2;
+                            if (i === 2) return gap;
+                            if (i === 3) return isMobile ? 0 : gap * 2;
+                            return 0;
+                        }
+                    });
+
+                    const spreadInner = spreadCards.map(el => el?.querySelector(".spread-card-inner")).filter(Boolean);
+                    gsap.set(spreadInner, { rotateY: 180 });
+
+                    return;
+                }
+
+                sessionStorage.setItem("serein-hero-animated", "true");
+
+                gsap.set(circleCards, { scale: 0, opacity: 0 });
+                gsap.set(spreadCards, { scale: 0, opacity: 0, x: 0 });
+                gsap.set(logo, {
+                    scale: 0.1,
+                    opacity: 0,
+                    filter: "blur(20px)",
+                    y: 50,
+                    visibility: "visible"
+                });
+                gsap.set(tagline, { y: 20, opacity: 0 });
+                gsap.set(containerRef.current, { autoAlpha: 0 });
+
+                const startDelay = loaderActive ? 1.8 : 0.5;
+
+                tl.to(containerRef.current, { autoAlpha: 1, duration: 0.1 }, startDelay);
+
+                tl.to(logo, {
+                    opacity: 0.8,
+                    filter: "blur(10px)",
+                    y: 0,
+                    scale: 0.15,
+                    duration: 1.2,
+                    ease: "power2.out"
+                }, startDelay);
+
+                const sequenceIndices = [1, 2, 3, 4, 5, 6, 7, 0];
+                const animationTargets = sequenceIndices.map(i => i === 0 ? mainCard : circleCards[i]);
+
+                tl.to(animationTargets, {
+                    scale: isMobile ? 0.8 : 1,
+                    opacity: 1,
+                    stagger: 0.1,
+                    duration: 0.5,
+                    ease: "back.out(1.2)"
+                }, "-=0.2");
+
+                tl.to(logo, {
+                    opacity: 1,
+                    filter: "blur(0px)",
+                    duration: 1.2,
+                    ease: "power2.out"
+                }, "<");
+
+                tl.to({}, { duration: 0.2 });
+
+                const subCards = circleCards.slice(1);
+
+                tl.to(subCards, {
+                    scale: 0,
+                    opacity: 0,
+                    stagger: { amount: 0.2, from: "end" },
+                    duration: 0.4
+                });
+
+                tl.to(mainCard, {
+                    y: 0, x: 0,
+                    scale: responsiveScale,
+                    duration: 1.2,
+                    ease: "expo.inOut"
+                }, "<");
+
+                tl.to(animationStage, {
+                    top: "35%",
+                    duration: 1.2,
+                    ease: "power3.inOut"
+                }, "<");
+
+                tl.to(".main-card-inner", {
+                    rotateY: 180,
+                    duration: 0.8,
+                    ease: "power2.inOut"
+                }, "<+=0.2");
+
+                tl.to(spreadCards, {
+                    scale: responsiveScale,
+                    opacity: (i) => isMobile && (i === 0 || i === 3) ? 0 : 1,
+                    x: (i) => {
+                        const screenW = window.innerWidth;
+                        const gap = screenW * responsiveGap;
+                        if (i === 1) return -gap;
+                        if (i === 0) return isMobile ? 0 : -gap * 2;
+                        if (i === 2) return gap;
+                        if (i === 3) return isMobile ? 0 : gap * 2;
+                        return 0;
+                    },
+                    stagger: 0.05,
+                    duration: 1.2,
+                    ease: "power4.out"
+                }, "-=0.2");
+
+                const spreadInner = spreadCards.map(el => el.querySelector(".spread-card-inner"));
+                tl.to(spreadInner, {
+                    rotateY: 180,
+                    stagger: 0.05,
+                    duration: 1.0,
+                    ease: "power2.out"
+                }, "<");
+
+                tl.to(logo, {
+                    scale: 1,
+                    y: 0,
+                    filter: "blur(0px)",
+                    duration: 1.5,
+                    ease: "expo.inOut"
+                }, "<");
+
+                tl.to(tagline, {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.8,
+                    ease: "power2.out"
+                }, "-=0.2");
             });
-            gsap.set(tagline, { y: 20, opacity: 0 });
-            gsap.set(containerRef.current, { autoAlpha: 0 });
-
-            const startDelay = loaderActive ? 1.8 : 0.5;
-
-            tl.to(containerRef.current, { autoAlpha: 1, duration: 0.1 }, startDelay);
-
-            tl.to(logo, {
-                opacity: 0.8,
-                filter: "blur(10px)",
-                y: 0,
-                scale: 0.15,
-                duration: 1.2,
-                ease: "power2.out"
-            }, startDelay);
-
-            const sequenceIndices = [1, 2, 3, 4, 5, 6, 7, 0];
-            const animationTargets = sequenceIndices.map(i => i === 0 ? mainCard : circleCards[i]);
-
-            tl.to(animationTargets, {
-                scale: 1,
-                opacity: 1,
-                stagger: 0.1,
-                duration: 0.5,
-                ease: "back.out(1.2)"
-            }, "-=0.2");
-
-            tl.to(logo, {
-                opacity: 1,
-                filter: "blur(0px)",
-                duration: 1.2,
-                ease: "power2.out"
-            }, "<");
-
-            tl.to({}, { duration: 0.2 });
-
-            const subCards = circleCards.slice(1);
-
-            tl.to(subCards, {
-                scale: 0,
-                opacity: 0,
-                stagger: { amount: 0.2, from: "end" },
-                duration: 0.4
-            });
-
-            tl.to(mainCard, {
-                y: 0, x: 0,
-                scale: 1.6,
-                duration: 1.2,
-                ease: "expo.inOut"
-            }, "<");
-
-            tl.to(animationStage, {
-                top: "35%",
-                duration: 1.2,
-                ease: "power3.inOut"
-            }, "<");
-
-            tl.to(".main-card-inner", {
-                rotateY: 180,
-                duration: 0.8,
-                ease: "power2.inOut"
-            }, "<+=0.2");
-
-            tl.to(spreadCards, {
-                scale: 1.6,
-                opacity: 1,
-                x: (i) => {
-                    const screenW = window.innerWidth;
-                    const gap = screenW * 0.20;
-                    if (i === 1) return -gap;
-                    if (i === 0) return -gap * 2;
-                    if (i === 2) return gap;
-                    if (i === 3) return gap * 2;
-                    return 0;
-                },
-                stagger: 0.05,
-                duration: 1.2,
-                ease: "power4.out"
-            }, "-=0.2");
-
-            const spreadInner = spreadCards.map(el => el.querySelector(".spread-card-inner"));
-            tl.to(spreadInner, {
-                rotateY: 180,
-                stagger: 0.05,
-                duration: 1.0,
-                ease: "power2.out"
-            }, "<");
-
-            tl.to(logo, {
-                scale: 1,
-                y: 0,
-                filter: "blur(0px)",
-                duration: 1.5,
-                ease: "expo.inOut"
-            }, "<");
-
-            tl.to(tagline, {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                ease: "power2.out"
-            }, "-=0.2");
 
         }, containerRef);
 
@@ -200,7 +217,7 @@ const Hero = () => {
                     <div
                         ref={centerCardRef}
                         className="circle-card main-card absolute z-40 w-20 h-28 perspective-1000 origin-center opacity-0"
-                        style={{ transform: `rotate(0deg) translateY(${circleRadius})` }}
+                        style={{ transform: `rotate(0deg) translateY(var(--radius)) scale(1)` }}
                     >
                         <div className="main-card-inner w-full h-full relative transform-style-3d transition-transform duration-700">
                             <div className="absolute inset-0 bg-[#4B3621] backface-hidden flex items-center justify-center">
@@ -249,7 +266,7 @@ const Hero = () => {
                             <div
                                 key={i}
                                 className="circle-card absolute w-20 h-28 flex items-center justify-center opacity-0 z-30 origin-center"
-                                style={{ transform: `rotate(${angle}deg) translateY(${circleRadius}) rotate(0deg)` }}
+                                style={{ transform: `rotate(${angle}deg) translateY(var(--radius)) rotate(0deg)` }}
                             >
                                 <div className="w-full h-full relative flex items-center justify-center overflow-hidden" style={{ backgroundColor: bg }}>
                                     <svg className="absolute inset-0 w-full h-full" style={{ stroke: lineColor, opacity: 0.3 }}>
