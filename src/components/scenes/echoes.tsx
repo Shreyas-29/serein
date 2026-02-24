@@ -1,6 +1,6 @@
 "use client";
 
-import { TESTIMONIALS as testimonials } from "@/constants";
+import { TESTIMONIALS } from "@/constants";
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -27,7 +27,7 @@ const Echoes = () => {
                 }
             });
 
-            testimonials.forEach((_, i) => {
+            TESTIMONIALS.forEach((_, i) => {
                 const el = quotesRef.current[i];
                 if (!el) return;
 
@@ -71,7 +71,7 @@ const Echoes = () => {
 
                 tl.to({}, { duration: 0.3 });
 
-                if (i < testimonials.length - 1) {
+                if (i < TESTIMONIALS.length - 1) {
                     tl.to(el, {
                         opacity: 0,
                         filter: "blur(8px)",
@@ -108,7 +108,7 @@ const Echoes = () => {
     return (
         <section ref={containerRef} className="relative h-screen w-full bg-coffee-dark flex items-center justify-center overflow-hidden z-20">
             <div className="absolute inset-0 w-full h-full pointer-events-none flex flex-col items-center justify-center">
-                {testimonials.map((test, i) => (
+                {TESTIMONIALS.map((test, i) => (
                     <div
                         key={i}
                         ref={(el) => {
@@ -122,7 +122,7 @@ const Echoes = () => {
                             <div className="flex flex-col items-center w-full mb-8">
                                 {test.quote.map((line, lineIdx) => (
                                     <div key={lineIdx} className="overflow-hidden pb-1 md:pb-2 w-full text-center flex justify-center">
-                                        <p className="quote-line inline-block max-w-[90vw] md:max-w-4xl text-3xl md:text-5xl lg:text-5xl text-sand leading-none px-4 md:px-0">
+                                        <p className="quote-line inline-block text-balance max-w-[90vw] md:max-w-4xl text-3xl md:text-5xl lg:text-5xl text-sand leading-none px-4 md:px-0">
                                             {line}
                                         </p>
                                     </div>

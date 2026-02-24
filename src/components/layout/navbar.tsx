@@ -12,7 +12,7 @@ const FlipLink = ({ href, label }: { href: string; label: string }) => {
     return (
         <a
             href={href}
-            className="relative block overflow-hidden whitespace-nowrap group sm:text-6xl md:text-8xl font-serif font-semibold uppercase tracking-tight leading-[0.85] text-coffee"
+            className="relative block overflow-hidden whitespace-nowrap group text-5xl sm:text-6xl md:text-8xl font-serif font-semibold uppercase tracking-tight leading-[0.85] text-coffee"
             style={{ lineHeight: 0.85 }}
         >
             <div className="relative transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:-translate-y-full">
@@ -104,7 +104,7 @@ const Navbar = () => {
         <>
             <nav
                 ref={navRef}
-                className="relative w-full z-100 px-8 md:px-12 py-4 h-16 flex justify-between items-center text-coffee invisible bg-transparent"
+                className="relative w-full z-100 px-4 md:px-12 py-4 h-16 flex justify-between items-center text-coffee invisible bg-transparent"
             >
                 <Link href="/" className="group z-101">
                     <span className="text-xl md:text-2xl tracking-wider font-bold font-bebas">
