@@ -75,7 +75,7 @@ const Subtraction = () => {
             ></div>
 
             <div className="text-center w-full px-6 pt-16 md:pt-20 mt-safe relative z-40">
-                <span className="text-[#8C6A5D] bg-sand px-6 py-2 font-semibold uppercase tracking-[0.2em] text-xs md:text-sm inline-block">
+                <span className="text-[#5D4037] bg-sand px-6 py-2 font-semibold uppercase tracking-[0.2em] text-xs md:text-sm inline-block">
                     What We Left Behind
                 </span>
             </div>

@@ -131,7 +131,7 @@ const Echoes = () => {
 
                             <div className="overflow-hidden pb-4">
                                 <div className="quote-author-role flex flex-col items-center gap-1">
-                                    <span className={cn("text-xl md:text-2xl text-sand/80 tracking-wider font-bebas")}>
+                                    <span className={cn("text-xl md:text-2xl text-sand/80 tracking-wider font-bebas!")}>
                                         {test.author}
                                     </span>
                                     <span className="text-xs uppercase tracking-wider text-sand/60">

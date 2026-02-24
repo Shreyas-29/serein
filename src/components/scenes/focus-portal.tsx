@@ -196,7 +196,7 @@ const FocusPortal = () => {
                 style={{ clipPath: "inset(100% 40% 0% 40%)" }}
             >
                 <div ref={textRef} className="text-center max-w-5xl px-4 relative z-10">
-                    <p className="text-4xl md:text-6xl lg:text-7xl leading-[0.9] text-sand font-bebas">
+                    <p className="text-4xl md:text-6xl lg:text-7xl leading-[0.9] text-sand font-bebas!">
                         {splitManifesto(MANIFESTO_WORDS)}
                     </p>
                     <div className="mt-8">

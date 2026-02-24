@@ -1,22 +1,30 @@
 @import "tailwindcss";
 
-@theme {
-    --font-serif: var(--font-heading);
-    --font-base: var(--font-base);
-    --font-space: var(--font-space);
-    /* --color-sand: #F5EDE4; */
-    --color-sand: #E6DFD6;
-    --color-cream: #FFF9F5;
-    --color-coffee: #3E2723;
-    --color-coffee-dark: #1a0f0a;
-    --color-brown: #8B6F47;
-    --color-gold: #D4A574;
-    --color-sage: #9CAF88;
+@theme inline {
+    /* Main Colors mapping to CSS variables */
+    --color-background: var(--sand);
+    --color-foreground: var(--coffee);
 
+    --color-sand: var(--sand);
+    --color-cream: var(--cream);
+    --color-coffee: var(--coffee);
+    --color-coffee-dark: var(--coffee-dark);
+    --color-brown: var(--brown);
+    --color-gold: var(--gold);
+    --color-sage: var(--sage);
+
+    /* Font Families & Utilities */
     --font-general: var(--font-general);
     --font-bebas: var(--font-bebas);
+    --font-space: var(--font-space);
 
+    /* Utilities */
+    --font-book: var(--font-general);
+    --font-sans: var(--font-general);
+
+    /* Weights */
     --font-weight-book: 450;
+    --font-weight-head: 550;
 }
 
 :root {
@@ -32,12 +40,36 @@
     --background: var(--sand);
 }
 
+/* Force font application to the root and all text elements */
+:root,
+body {
+    font-family: var(--font-general), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 body {
     background-color: var(--sand);
     color: var(--coffee);
-    font-family: var(--font-general);
     overflow-x: hidden;
     position: relative;
+    font-weight: var(--font-weight-book);
+}
+
+p,
+span,
+a,
+div,
+li,
+ul,
+ol,
+input,
+textarea,
+button,
+select,
+label,
+blockquote {
+    font-family: inherit;
 }
 
 h1,
@@ -46,9 +78,8 @@ h3,
 h4,
 h5,
 h6 {
+    font-family: var(--font-bebas), var(--font-general), sans-serif !important;
     font-weight: 400;
-    color: var(--coffee);
-    font-family: var(--font-bebas);
 }
 
 ::-webkit-scrollbar {
@@ -56,6 +87,7 @@ h6 {
     display: none !important;
 }
 
+/* Scene Helpers */
 .scene {
     position: relative;
     width: 100%;

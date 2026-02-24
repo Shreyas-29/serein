@@ -43,12 +43,12 @@ const ZenithFooter = () => {
     }, []);
 
     return (
-        <footer ref={containerRef} className="relative w-full bg-coffee-dark text-sand flex flex-col items-center justify-end overflow-hidden pt-48 pb-16 z-50 min-h-[60vh] -mt-[20vh]">
-            <div className="flex flex-col items-center justify-center w-full grow max-w-7xl mx-auto px-6 z-10">
+        <footer ref={containerRef} className="relative w-full bg-coffee-dark text-sand flex flex-col items-center justify-center h-ful flex-1 overflow-hidden pt-16 pb-10 z-50 h-[70vh]">
+            <div className="flex flex-col items-center justify-center w-full grow max-w-7xl mx-auto px-4 lg:px-6 z-10 h-full">
                 <h1
                     ref={titleRef}
                     style={{ color: 'var(--sand)' }}
-                    className="text-[15vw] leading-[0.85] tracking-tight uppercase whitespace-nowrap opacity-0"
+                    className="text-7xl lg:text-[10vw] leading-[0.85] tracking-tight uppercase whitespace-nowrap opacity-0"
                 >
                     JOIN THE QUIET
                 </h1>
@@ -57,7 +57,7 @@ const ZenithFooter = () => {
                     ref={formRef}
                     className="mt-10 w-full flex flex-col items-center opacity-0"
                 >
-                    <p className="font-serif text-sand/80 text-lg md:text-xl text-center max-w-sm">
+                    <p className="font-serif text-sand/80 text-lg md:text-xl text-center text-balance max-w-sm">
                         One minimalist essay on focus every Sunday. No spam, just signal.
                     </p>
 
@@ -66,10 +66,11 @@ const ZenithFooter = () => {
                             type="email"
                             required
                             placeholder="YOUR BEST EMAIL"
-                            className="bg-transparent w-full outline-none text-sand placeholder:text-sand/40 placeholder:tracking-widest tracking-wider uppercase text-sm px-2 font-bebas font-semibold h-12"
+                            className="bg-transparent w-full outline-none text-sand placeholder:text-sand/65 placeholder:tracking-widest tracking-wider uppercase text-sm px-2 font-bebas font-semibold h-12"
                         />
                         <button
                             type="submit"
+                            aria-label="Subscribe"
                             className="h-10 w-10 flex items-center justify-center bg-sand rounded-full transition-all shrink-0 group cursor-pointer shadow-lg hover:bg-white text-coffee"
                         >
                             <ArrowRight className="size-4" />
@@ -78,7 +79,7 @@ const ZenithFooter = () => {
                 </div>
             </div>
 
-            <div className="w-full flex flex-col md:flex-row items-center justify-between text-sand/40 text-xs tracking-widest uppercase font-semibold max-w-7xl mx-auto px-6 z-10 pt-20">
+            <div className="w-full flex flex-col md:flex-row items-center justify-between text-sand/90 text-xs tracking-widest uppercase font-medium max-w-7xl mx-auto px-6 z-10 pt-20 gap-4">
                 <span>
                     © {new Date().getFullYear()} Serein
                 </span>

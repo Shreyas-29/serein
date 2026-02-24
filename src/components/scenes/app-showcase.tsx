@@ -92,7 +92,7 @@ const AppShowcase = () => {
                     )}>
                         YOUR SYSTEM, ANYWHERE
                     </h2>
-                    <p className="text-brown font-serif max-w-lg mx-auto text-sm md:text-lg leading-relaxed mt-4">
+                    <p className="text-coffee/80 font-serif max-w-lg mx-auto text-sm md:text-lg leading-relaxed mt-4">
                         A guided methodology designed to regulate your focus, deepen clarity, and bring structure to your daily life
                     </p>
                     <div className="mt-8">

@@ -157,7 +157,7 @@ const ContextSwitcher = () => {
                                         )}
                                         style={{ color: i >= 1 ? "#e6dfd6" : "#2C1810" }}
                                     >
-                                        <Icon className="w-12 h-12 opacity-80" strokeWidth={1.5} />
+                                        <Icon className="w-12 h-12" strokeWidth={1.5} />
                                     </div>
                                 )
                             })}

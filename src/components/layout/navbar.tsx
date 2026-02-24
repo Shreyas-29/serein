@@ -114,6 +114,7 @@ const Navbar = () => {
 
                 <button
                     onClick={() => setIsMenuOpen(!isMenuOpen)}
+                    aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                     className="absolute left-1/2 -translate-x-1/2 z-101 flex flex-col items-center justify-center gap-1.5 w-12 h-12 cursor-pointer group"
                 >
                     <motion.div
@@ -136,7 +137,7 @@ const Navbar = () => {
                 <Button
                     variant="liquid"
                     onClick={() => router.push('/journal')}
-                    className="z-101 h-8 px-4 text-[10px] uppercase tracking-[-0.01em] font-medium bg-[#E6DFD6]"
+                    className="z-101 h-8 px-4 text-[10px] uppercase tracking-[-0.01em] font-medium bg-sand"
                 >
                     Begin Journey
                 </Button>

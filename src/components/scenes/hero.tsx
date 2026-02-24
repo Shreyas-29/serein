@@ -230,7 +230,7 @@ const Hero = () => {
                                         Focus
                                     </span>
                                     <div className="text-center pb-1">
-                                        <p className="text-[6px] text-[#8C6A5D] uppercase tracking-widest leading-none">
+                                        <p className="text-[6px] text-[#5D4037] uppercase tracking-widest leading-none">
                                             Deep Work
                                         </p>
                                     </div>
@@ -299,7 +299,7 @@ const Hero = () => {
                                             {card.label}
                                         </span>
                                         <div className="text-center pb-1">
-                                            <p className="text-[6px] text-[#8C6A5D] uppercase tracking-widest leading-none">
+                                            <p className="text-[6px] text-[#5D4037] uppercase tracking-widest leading-none">
                                                 {card.footerText}
                                             </p>
                                         </div>
@@ -312,16 +312,16 @@ const Hero = () => {
                 </div>
             </div>
 
-            <div className="w-full text-center relative z-40 flex flex-col items-center justify-end gap-14">
+            <div className="w-full text-center relative z-40 flex flex-col items-center justify-end gap-10">
                 <div className="overflow-hidden h-6">
-                    <p ref={taglineRef} className="font-sans text-[9px] md:text-xs tracking-[0.25em] text-coffee opacity-0 uppercase font-medium">
+                    <p ref={taglineRef} className="font-sans text-[9px] md:text-xs tracking-[0.15em] text-coffee opacity-0 uppercase font-medium">
                         The Journal for Minds that Wander
                     </p>
                 </div>
                 <div className="relative flex justify-center">
                     <span
                         ref={logoRef}
-                        className="text-[18vw] leading-[0.6] tracking-[-0.015em] text-coffee select-none pointer-events-none origin-bottom font-bebas invisible"
+                        className="text-[18vw] leading-[0.6] tracking-[-0.015em] text-coffee select-none pointer-events-none origin-bottom font-bebas! invisible"
                     >
                         SEREIN
                     </span>
