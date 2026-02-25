@@ -42,12 +42,10 @@ body {
     font-family: var(--font-general), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-}
-
-body {
     overflow-x: hidden;
     position: relative;
     font-weight: var(--font-weight-book);
+    overscroll-behavior-y: none;
 }
 
 p,
@@ -81,7 +79,6 @@ h6 {
     display: none !important;
 }
 
-/* Scene Helpers */
 .scene {
     position: relative;
     width: 100%;

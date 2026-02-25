@@ -46,7 +46,6 @@ const Hero = () => {
                 const isFirstLoad = !sessionStorage.getItem("serein-hero-animated");
                 const loaderActive = !sessionStorage.getItem("serein-loaded");
 
-                // Set responsive radius via CSS variable
                 gsap.set(containerRef.current, {
                     "--radius": isMobile ? "-140px" : "-180px"
                 } as any);
@@ -62,16 +61,15 @@ const Hero = () => {
 
                     gsap.set(spreadCards, {
                         scale: responsiveScale,
-                        opacity: (i) => isMobile && (i === 0 || i === 3) ? 0 : 1,
-                        x: (i) => {
-                            const screenW = window.innerWidth;
-                            const gap = screenW * responsiveGap;
-                            if (i === 1) return -gap;
-                            if (i === 0) return isMobile ? 0 : -gap * 2;
-                            if (i === 2) return gap;
-                            if (i === 3) return isMobile ? 0 : gap * 2;
+                        opacity: ((i: number) => isMobile && (i === 0 || i === 3) ? 0 : 1) as any,
+                        x: ((i: number) => {
+                            const gapValue = isMobile ? 32 : 20;
+                            if (i === 1) return `-${gapValue}vw`;
+                            if (i === 0) return isMobile ? 0 : `-${gapValue * 2}vw`;
+                            if (i === 2) return `${gapValue}vw`;
+                            if (i === 3) return isMobile ? 0 : `${gapValue * 2}vw`;
                             return 0;
-                        }
+                        }) as any
                     });
 
                     const spreadInner = spreadCards.map(el => el?.querySelector(".spread-card-inner")).filter(Boolean);
@@ -157,16 +155,15 @@ const Hero = () => {
 
                 tl.to(spreadCards, {
                     scale: responsiveScale,
-                    opacity: (i) => isMobile && (i === 0 || i === 3) ? 0 : 1,
-                    x: (i) => {
-                        const screenW = window.innerWidth;
-                        const gap = screenW * responsiveGap;
-                        if (i === 1) return -gap;
-                        if (i === 0) return isMobile ? 0 : -gap * 2;
-                        if (i === 2) return gap;
-                        if (i === 3) return isMobile ? 0 : gap * 2;
+                    opacity: ((i: number) => isMobile && (i === 0 || i === 3) ? 0 : 1) as any,
+                    x: ((i: number) => {
+                        const gapValue = isMobile ? 32 : 20;
+                        if (i === 1) return `-${gapValue}vw`;
+                        if (i === 0) return isMobile ? 0 : `-${gapValue * 2}vw`;
+                        if (i === 2) return `${gapValue}vw`;
+                        if (i === 3) return isMobile ? 0 : `${gapValue * 2}vw`;
                         return 0;
-                    },
+                    }) as any,
                     stagger: 0.05,
                     duration: 1.2,
                     ease: "power4.out"
