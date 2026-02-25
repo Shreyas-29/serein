@@ -132,8 +132,8 @@ const ContextSwitcher = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative h-screen w-full overflow-hidden z-30">
-            <div ref={bgRef} className="absolute inset-0 bg-sand transition-colors duration-500"></div>
+        <section ref={containerRef} className="relative h-screen w-full overflow-hidden z-30 outline outline-coffee-dark">
+            <div ref={bgRef} className="absolute -inset-[2px] bg-sand transition-colors duration-500"></div>
 
             <div className="theme-dotted-line absolute top-0 bottom-0 left-[24px] md:left-1/2 md:-translate-x-1/2 w-px border-l border-dashed border-black/20 pointer-events-none z-10 transition-colors"></div>
 

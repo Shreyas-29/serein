@@ -11,17 +11,15 @@ import ZenithFooter from "@/components/scenes/zenith-footer";
 const HomePage = () => {
     return (
         <main className="w-full relative z-0">
-            <div className="w-full relative z-0">
-                <Hero />
-                <FocusPortal />
-                <ProgressionPath />
-                <AppShowcase />
-                <Subtraction />
-                <ContextSwitcher />
-                <Echoes />
-                <LogoTunnel />
-                <ZenithFooter />
-            </div>
+            <Hero />
+            <FocusPortal />
+            <ProgressionPath />
+            <AppShowcase />
+            <Subtraction />
+            <ContextSwitcher />
+            <Echoes />
+            <LogoTunnel />
+            <ZenithFooter />
         </main>
     );
 };

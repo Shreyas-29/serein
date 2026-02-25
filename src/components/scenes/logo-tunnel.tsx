@@ -53,10 +53,15 @@ const LogoTunnel = () => {
                 ease: "power3.in"
             });
 
+            tl.to(containerRef.current, {
+                backgroundColor: "#1a0f0a",
+                duration: 0.2
+            }, "-=0.5");
+
             tl.fromTo(darkSectionRef.current,
                 { opacity: 0 },
                 { opacity: 1, duration: 0.2 },
-                "-=0.5"
+                "<"
             );
 
             const words = paragraphRef.current?.querySelectorAll(".word");
@@ -86,7 +91,7 @@ const LogoTunnel = () => {
     };
 
     return (
-        <section ref={containerRef} className="relative h-screen overflow-hidden bg-sand z-30">
+        <section ref={containerRef} className="relative h-screen overflow-hidden bg-sand z-30 outline outline-coffee-dark">
             <div className="w-full h-full flex flex-col items-center justify-center relative overflow-hidden">
                 <div className="w-full relative py-2 md:py-4 border-y border-coffee bg-sand z-20">
                     <div ref={stripRef} className="flex items-center justify-start gap-6 md:gap-12 whitespace-nowrap min-w-max px-8">
@@ -107,7 +112,7 @@ const LogoTunnel = () => {
                 </div>
                 <div
                     ref={darkSectionRef}
-                    className="absolute inset-0 z-40 bg-coffee-dark flex items-center justify-center opacity-0 pointer-events-none"
+                    className="absolute -inset-[2px] z-40 bg-coffee-dark flex items-center justify-center opacity-0 pointer-events-none"
                 >
                     <div className="max-w-4xl px-8 text-center">
                         <p

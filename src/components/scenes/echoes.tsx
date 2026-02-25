@@ -106,7 +106,7 @@ const Echoes = () => {
     }, []);
 
     return (
-        <section ref={containerRef} className="relative h-screen w-full bg-coffee-dark flex items-center justify-center overflow-hidden z-20">
+        <section ref={containerRef} className="relative h-screen w-full bg-coffee-dark flex items-center justify-center overflow-hidden z-20 outline outline-coffee-dark">
             <div className="absolute inset-0 w-full h-full pointer-events-none flex flex-col items-center justify-center">
                 {TESTIMONIALS.map((test, i) => (
                     <div
