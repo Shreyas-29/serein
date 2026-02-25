@@ -203,7 +203,6 @@ const Hero = () => {
 
     return (
         <section ref={containerRef} className="relative h-[calc(100dvh-64px)] overflow-hidden flex flex-col items-center justify-end">
-
             <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
                 <GridBackground />
             </div>
@@ -220,7 +219,7 @@ const Hero = () => {
                         style={{ transform: `rotate(0deg) translateY(var(--radius)) scale(1)` }}
                     >
                         <div className="main-card-inner w-full h-full relative transform-style-3d transition-transform duration-700">
-                            <div className="absolute inset-0 bg-[#4B3621] backface-hidden flex items-center justify-center">
+                            <div className="absolute inset-0 bg-[#3E2723] backface-hidden flex items-center justify-center">
                                 <svg className="absolute inset-0 w-full h-full" style={{ stroke: "#F9F7F2", opacity: 0.2 }}>
                                     <line x1="50%" y1="0" x2="50%" y2="100%" strokeWidth="0.5" />
                                     <line x1="0" y1="50%" x2="100%" y2="50%" strokeWidth="0.5" />
@@ -234,7 +233,7 @@ const Hero = () => {
                                 className="absolute inset-0 bg-[#F9F7F2] backface-hidden flex flex-col justify-between p-1.5"
                                 style={{ transform: "rotateY(180deg)" }}
                             >
-                                <div className="flex justify-between items-start text-[#4B3621]">
+                                <div className="flex justify-between items-start text-[#3E2723]">
                                     <span className="text-[8px] tracking-tight font-extrabold space">
                                         FCS
                                     </span>
@@ -303,7 +302,7 @@ const Hero = () => {
                                     className="absolute inset-0 bg-[#F9F7F2] backface-hidden flex flex-col justify-between p-1.5"
                                     style={{ transform: "rotateY(180deg)" }}
                                 >
-                                    <div className="flex justify-between items-start text-[#4B3621]">
+                                    <div className="flex justify-between items-start text-[#3E2723]">
                                         <span className="text-[8px] tracking-tight font-extrabold">
                                             {card.code}
                                         </span>
@@ -344,7 +343,6 @@ const Hero = () => {
                     </span>
                 </div>
             </div>
-
         </section>
     );
 };

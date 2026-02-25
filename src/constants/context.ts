@@ -6,7 +6,7 @@ export const CONTEXTS = [
         title: "MORNING RITUAL",
         desc: "High energy, low friction. Setup your environment for immediate action.",
         color: "#e6dfd6",
-        textColor: "#2C1810",
+        textColor: "#3E2723",
         icon: Sun
     },
     {

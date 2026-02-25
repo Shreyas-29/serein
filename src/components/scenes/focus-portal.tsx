@@ -79,7 +79,7 @@ const FocusPortal = () => {
                     scale: 3,
                     x: "-25vw",
                     y: "-25vh",
-                    color: "#2C1810",
+                    color: "#3E2723",
                     duration: 1,
                     ease: "power3.inOut"
                 }, "morph");
@@ -88,7 +88,7 @@ const FocusPortal = () => {
                     scale: 3,
                     x: "25vw",
                     y: "25vh",
-                    color: "#2C1810",
+                    color: "#3E2723",
                     duration: 1,
                     ease: "power3.inOut"
                 }, "morph");
@@ -121,7 +121,7 @@ const FocusPortal = () => {
                         borderRadius: borderRadius,
                         scale: scale,
                         rotation: rotation,
-                        backgroundColor: "#2C1810",
+                        backgroundColor: "#3E2723",
                         duration: 0.8,
                         ease: "power2.inOut"
                     });
@@ -170,7 +170,7 @@ const FocusPortal = () => {
                 width: "2px",
                 borderRadius: "0%",
                 height: "150px",
-                backgroundColor: "#2C1810",
+                backgroundColor: "#3E2723",
                 duration: 0.8,
                 ease: "power2.in"
             });

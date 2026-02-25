@@ -71,18 +71,18 @@ const PageLoader = () => {
         >
             <div className="w-full max-w-sm flex flex-col items-center">
 
-                <div ref={brandRef} className="mb-6">
-                    <span className="text-4xl md:text-6xl font-bebas tracking-[0.2em] text-sand">
+                <div ref={brandRef}>
+                    <span className="text-4xl md:text-6xl font-bebas! tracking-[0.2em] text-sand">
                         SEREIN
                     </span>
                 </div>
 
-                <div className="w-full h-px bg-sand/10 relative overflow-hidden">
+                <div className="w-full h-px bg-sand/10 relative overflow-hidden mt-6">
                     <div ref={progressBarRef} className="absolute inset-y-0 left-0 bg-sand w-0" />
                 </div>
 
                 <div className="mt-4 w-full flex justify-center">
-                    <span className="text-4xl font-bebas text-sand">
+                    <span className="text-4xl font-bebas! text-sand">
                         {count.toString().padStart(2, '0')}
                     </span>
                 </div>

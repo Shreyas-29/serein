@@ -39,6 +39,11 @@ const ContextSwitcher = () => {
                 0
             );
 
+            gsap.set(".text-content-wrapper", { color: "#3E2723" });
+            gsap.set(".theme-dot", { backgroundColor: "#3E2723" });
+            gsap.set(".theme-solid-line", { backgroundColor: "#3E2723" });
+            gsap.set(".theme-ring", { borderColor: "rgba(62, 39, 35, 0.3)" });
+
             contexts.forEach((context, i) => {
                 if (i === 0) return;
 
@@ -57,7 +62,7 @@ const ContextSwitcher = () => {
                 }, startTime - 0.5);
 
                 tl.to(".theme-dot", {
-                    backgroundColor: i >= 1 ? "#e6dfd6" : "#2C1810",
+                    backgroundColor: i >= 1 ? "#e6dfd6" : "#3E2723",
                     duration: 0.5,
                     ease: "power2.inOut"
                 }, startTime - 0.5);
@@ -81,7 +86,7 @@ const ContextSwitcher = () => {
                 );
 
                 tl.to(".text-content-wrapper", {
-                    color: i >= 1 ? "#e6dfd6" : "#2C1810",
+                    color: i >= 1 ? "#e6dfd6" : "#3E2723",
                     duration: 0.5,
                     ease: "power2.inOut"
                 }, startTime - 0.5);
@@ -116,7 +121,7 @@ const ContextSwitcher = () => {
                 }, startTime - 0.5);
 
                 tl.to(".theme-solid-line", {
-                    backgroundColor: i >= 1 ? "#e6dfd6" : "#2C1810",
+                    backgroundColor: i >= 1 ? "#e6dfd6" : "#3E2723",
                     duration: 0.5
                 }, startTime - 0.5);
             });
@@ -155,7 +160,7 @@ const ContextSwitcher = () => {
                                             `absolute inset-0 flex items-center justify-center icon-content-${i}`,
                                             i === 0 ? "opacity-100 scale-100" : "opacity-0 scale-50"
                                         )}
-                                        style={{ color: i >= 1 ? "#e6dfd6" : "#2C1810" }}
+                                        style={{ color: i >= 1 ? "#e6dfd6" : "#3E2723" }}
                                     >
                                         <Icon className="w-12 h-12" strokeWidth={1.5} />
                                     </div>
@@ -165,7 +170,7 @@ const ContextSwitcher = () => {
                     </div>
                 </div>
 
-                <div className="text-content-wrapper md:w-1/2 w-full pl-12 md:pl-24 text-left relative h-[250px] md:h-[200px] flex flex-col justify-center">
+                <div className="text-content-wrapper md:w-1/2 w-full pl-12 md:pl-24 text-left relative h-[250px] md:h-[200px] flex flex-col justify-center text-coffee">
                     {contexts.map((ctx, i) => (
                         <div
                             key={ctx.id}

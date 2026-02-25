@@ -1,5 +1,5 @@
 export const HERO_COLORS = {
-    coffee: "#4B3621",
+    coffee: "#3E2723",
     clay: "#8C6A5D",
     sand: "#C3B2A7",
 };
