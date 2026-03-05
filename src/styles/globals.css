@@ -16,9 +16,6 @@
     --font-bebas: var(--font-bebas);
     --font-space: var(--font-space);
 
-    --font-book: var(--font-general);
-    --font-sans: var(--font-general);
-
     --font-weight-book: 450;
     --font-weight-head: 550;
 }

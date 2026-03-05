@@ -1,7 +1,3 @@
-import CustomCursor from "@/components/common/custom-cursor";
-import PageLoader from "@/components/common/page-loader";
-import Navbar from "@/components/layout/navbar";
-import SmoothScroll from "@/components/layout/smooth-scroll";
 import { bebas, general, space } from "@/constants";
 import { cn, constructMetadata } from "@/lib";
 import "@/styles/globals.css";
@@ -21,10 +17,6 @@ const RootLayout = ({
                 bebas.variable,
                 space.variable,
             )}>
-                <PageLoader />
-                <CustomCursor />
-                <Navbar />
-                <SmoothScroll />
                 {children}
             </body>
         </html>
